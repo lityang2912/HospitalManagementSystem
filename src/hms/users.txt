@@ -1,0 +1,4 @@
+A001,admin,admin123,System Administrator,ADMIN
+D001,doctor1,ong666,Dr Ong,DOCTOR
+M001,manager1,johnweak,Dr Weak,MANAGER
+P001,patient1,sarah5528,Sarah,PATIENT
