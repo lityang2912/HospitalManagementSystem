@@ -21,22 +21,22 @@ public class MedicalManagerFlame extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        // レイアウトの設定
+        // setings of layout
         setLayout(new BorderLayout());
 
-        // タブで機能をまとめる
+        // organize function on tab
         JTabbedPane tabbedPane = new JTabbedPane();
 
-        // タブ1: 専門診療科の作成・更新
+        // tab 1: add and update departments
         tabbedPane.add("Manage Departments", createDepartmentPanel());
 
-        // タブ2: シフトローテーションの設計
+        // tab 2: design shift lotation
         tabbedPane.add("Doctor Shifts", createShiftPanel());
 
         add(tabbedPane, BorderLayout.CENTER);
     }
 
-    // 専門診療科パネルの作成
+    // create department panel
     private JPanel createDepartmentPanel() {
         JPanel panel = new JPanel(new GridLayout(4, 2, 10, 10));
         panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -55,7 +55,7 @@ public class MedicalManagerFlame extends JFrame {
         JButton viewDeptBtn = new JButton("View Departments");
         panel.add(viewDeptBtn);
 
-        // イベント処理: 診療科の保存
+        // Event: save department
         saveDeptBtn.addActionListener(e -> {
             String name = deptNameField.getText().trim();
             String desc = deptDescField.getText().trim();
@@ -69,7 +69,7 @@ public class MedicalManagerFlame extends JFrame {
             deptDescField.setText("");
         });
 
-        // イベント処理: 診療科の表示
+        // Event: show department
         viewDeptBtn.addActionListener(e -> {
             String data = loadDepartmentsFromFile();
             JOptionPane.showMessageDialog(this, data.isEmpty() ? "No departments found." : data, "Department List", JOptionPane.INFORMATION_MESSAGE);
@@ -78,7 +78,7 @@ public class MedicalManagerFlame extends JFrame {
         return panel;
     }
 
-    // シフト管理パネルの作成
+    // create shift management panel
     private JPanel createShiftPanel() {
         JPanel panel = new JPanel(new GridLayout(4, 2, 10, 10));
         panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -111,7 +111,7 @@ public class MedicalManagerFlame extends JFrame {
             shiftTimeField.setText("");
         });
 
-        // イベント処理: シフトの表示
+        // Event: show shift
         viewShiftBtn.addActionListener(e -> {
             String data = loadShiftsFromFile();
             JOptionPane.showMessageDialog(this, data.isEmpty() ? "No shifts found." : data, "Shift Roster", JOptionPane.INFORMATION_MESSAGE);
@@ -120,7 +120,7 @@ public class MedicalManagerFlame extends JFrame {
         return panel;
     }
 
-    // テキストファイルへの保存処理 (診療科)
+    // Save to text file
     private void saveDepartmentToFile(String name, String desc) {
         try (PrintWriter pw = new PrintWriter(new FileWriter(DEPT_FILE, true))) {
             pw.println(name + "," + desc);
@@ -129,7 +129,7 @@ public class MedicalManagerFlame extends JFrame {
         }
     }
 
-    // テキストファイルの読み込み処理 (診療科)
+    // Load to text file
     private String loadDepartmentsFromFile() {
         StringBuilder sb = new StringBuilder();
         File file = new File(DEPT_FILE);
@@ -148,7 +148,7 @@ public class MedicalManagerFlame extends JFrame {
         return sb.toString();
     }
 
-    // テキストファイルへの保存処理 (シフト)
+    // Save to text file (shift)
     private void saveShiftToFile(String doc, String shift) {
         try (PrintWriter pw = new PrintWriter(new FileWriter(SHIFT_FILE, true))) {
             pw.println(doc + ":" + shift);
@@ -157,7 +157,7 @@ public class MedicalManagerFlame extends JFrame {
         }
     }
 
-    // テキストファイルの読み込み処理 (シフト)
+    // Load to text file (shift)
     private String loadShiftsFromFile() {
         StringBuilder sb = new StringBuilder();
         File file = new File(SHIFT_FILE);
@@ -176,7 +176,7 @@ public class MedicalManagerFlame extends JFrame {
         return sb.toString();
     }
 
-    // 動作確認用のmainメソッド
+    // test movement of main function
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             new MedicalManagerFlame().setVisible(true);
