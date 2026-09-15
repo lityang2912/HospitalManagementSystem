@@ -15,6 +15,16 @@ public class Main {
      */
     public static void main(String[] args) {
         // TODO code application logic here
+         manager currentManager = new manager(
+                "M001",
+                "manager01",
+                "1234",
+                "Medical Manager"
+        );
+
+        ManagerGUI managerGUI = new ManagerGUI(currentManager);
+        managerGUI.setVisible(true);
     }
     
+
 }
