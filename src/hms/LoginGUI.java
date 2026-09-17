@@ -1,7 +1,9 @@
 package hms;
 
 import hms.patient.PatientGUI;
+import hms.patient.PatientRegisterGUI;
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
 import javax.swing.BorderFactory;
@@ -29,7 +31,7 @@ public class LoginGUI extends JFrame {
 
     public LoginGUI() {
         setTitle("APU Medical Centre - Login");
-        setSize(380, 260);
+        setSize(380, 290);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setResizable(false);
@@ -40,6 +42,7 @@ public class LoginGUI extends JFrame {
         JTextField usernameField = new JTextField();
         JPasswordField passwordField = new JPasswordField();
         JButton loginButton = new JButton("Login");
+        JButton registerButton = new JButton("Register as new patient");
 
         JPanel form = new JPanel(new GridLayout(2, 2, 10, 10));
         form.add(new JLabel("Username:"));
@@ -51,11 +54,16 @@ public class LoginGUI extends JFrame {
         panel.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
         panel.add(title, BorderLayout.NORTH);
         panel.add(form, BorderLayout.CENTER);
-        panel.add(loginButton, BorderLayout.SOUTH);
+        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
+        buttons.add(loginButton);
+        buttons.add(registerButton);
+        panel.add(buttons, BorderLayout.SOUTH);
         add(panel);
 
         // Pressing Enter in either field triggers Login
         getRootPane().setDefaultButton(loginButton);
+
+        registerButton.addActionListener(e -> new PatientRegisterGUI(loginService, this).setVisible(true));
 
         loginButton.addActionListener(e -> {
             String username = usernameField.getText().trim();

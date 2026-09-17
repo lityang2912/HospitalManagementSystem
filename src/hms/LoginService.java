@@ -49,6 +49,58 @@ public class LoginService {
         return result;
     }
 
+    /**
+     * Self-registration for patients. Validates, generates the next P-number
+     * ID, saves to users.txt and returns the new account so the caller can
+     * log them straight in. Throws IllegalArgumentException with a readable
+     * message on any problem.
+     */
+    public Patient registerPatient(String username, String password, String name) {
+        username = username.trim();
+        name = name.trim();
+        if (username.isEmpty() || password.isEmpty() || name.isEmpty()) {
+            throw new IllegalArgumentException("Username, password and name are all required.");
+        }
+        if (username.contains(",") || password.contains(",") || name.contains(",")) {
+            throw new IllegalArgumentException("Commas are not allowed in username, password or name.");
+        }
+        if (password.length() < 4) {
+            throw new IllegalArgumentException("Password must be at least 4 characters.");
+        }
+        if (usernameExists(username)) {
+            throw new IllegalArgumentException("Username \"" + username + "\" is already taken.");
+        }
+        Patient patient = new Patient(generateNextId("P"), username, password, name);
+        users.add(patient);
+        saveAll();
+        return patient;
+    }
+
+    public boolean usernameExists(String username) {
+        for (user u : users) {
+            if (u.getUsername().equalsIgnoreCase(username.trim())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Next ID for a prefix, e.g. "P" -> P002 if P001 is the highest existing. */
+    private String generateNextId(String prefix) {
+        int max = 0;
+        for (user u : users) {
+            String id = u.getUserId();
+            if (id.startsWith(prefix)) {
+                try {
+                    max = Math.max(max, Integer.parseInt(id.substring(prefix.length())));
+                } catch (NumberFormatException ignored) {
+                    // an ID that doesn't follow the P001 pattern is skipped
+                }
+            }
+        }
+        return String.format("%s%03d", prefix, max + 1);
+    }
+
     /** Writes any in-memory changes (e.g. an edited profile) back to users.txt. */
     public void saveAll() {
         fileHandler.saveAll(users);
