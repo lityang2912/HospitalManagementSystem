@@ -11,11 +11,11 @@ package hms;
  *
  * @author litya
  */
-public class patient extends user {
+public class Patient extends user {
 
     public static final String ROLE = "PATIENT";
 
-    public patient(String userId, String username, String password, String name) {
+    public Patient(String userId, String username, String password, String name) {
         super(userId, username, password, name, ROLE);
     }
 }

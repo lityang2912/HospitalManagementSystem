@@ -1,4 +1,4 @@
-package hms;
+package hms.patient;
 
 import java.util.ArrayList;
 import java.util.List;

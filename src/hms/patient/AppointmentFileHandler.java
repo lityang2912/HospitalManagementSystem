@@ -1,5 +1,7 @@
 package hms.patient;
 
+import hms.FileHandler;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 
