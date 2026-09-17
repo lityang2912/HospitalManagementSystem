@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.Map;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
-import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -31,6 +30,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SpinnerDateModel;
 import javax.swing.SpinnerNumberModel;
+import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -63,6 +63,7 @@ public class PatientGUI extends JFrame {
             "ID", "Appointment", "Rating", "Comment", "Date");
     private final JComboBox<String> feedbackApptBox = new JComboBox<>();
     private final JLabel upcomingLabel = new JLabel();
+    private final JTabbedPane tabs = new JTabbedPane();
 
     /**
      * @param patient      the logged-in patient
@@ -82,7 +83,6 @@ public class PatientGUI extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        JTabbedPane tabs = new JTabbedPane();
         tabs.addTab("Dashboard", buildDashboardTab());
         tabs.addTab("Book Appointment", buildBookTab());
         tabs.addTab("My Appointments", buildAppointmentsTab());
@@ -100,42 +100,49 @@ public class PatientGUI extends JFrame {
     // =====================================================================
 
     private JPanel buildDashboardTab() {
-        JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
+        JPanel panel = new JPanel(new BorderLayout(10, 20));
+        panel.setBorder(BorderFactory.createEmptyBorder(30, 40, 30, 40));
 
-        JLabel welcome = new JLabel("Welcome, " + currentPatient.getName());
+        JLabel welcome = new JLabel("Welcome, " + currentPatient.getName(), SwingConstants.CENTER);
         welcome.setFont(welcome.getFont().deriveFont(Font.BOLD, 22f));
-        JLabel id = new JLabel("Patient ID: " + currentPatient.getUserId());
-        upcomingLabel.setFont(upcomingLabel.getFont().deriveFont(16f));
+        JLabel id = new JLabel("Patient ID: " + currentPatient.getUserId(), SwingConstants.CENTER);
+        upcomingLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        upcomingLabel.setFont(upcomingLabel.getFont().deriveFont(15f));
 
-        JTextArea help = new JTextArea(
-                "Use the tabs above to:\n"
-                + "  - Book a consultation with a doctor (payment is taken at booking)\n"
-                + "  - View, reschedule or cancel your appointments\n"
-                + "    (changes must be made more than " + Appointment.MODIFY_NOTICE_HOURS + " hours in advance)\n"
-                + "  - Review your medical history and prescriptions\n"
-                + "  - See your bills\n"
-                + "  - Rate a doctor after your visit");
-        help.setEditable(false);
-        help.setOpaque(false);
+        JPanel header = new JPanel(new GridLayout(3, 1, 0, 6));
+        header.add(welcome);
+        header.add(id);
+        header.add(upcomingLabel);
 
-        panel.add(welcome);
-        panel.add(Box.createVerticalStrut(8));
-        panel.add(id);
-        panel.add(Box.createVerticalStrut(20));
-        panel.add(upcomingLabel);
-        panel.add(Box.createVerticalStrut(20));
-        panel.add(help);
-        panel.add(Box.createVerticalStrut(30));
+        // One button per feature, same style as the Manager dashboard.
+        // Each button just switches to the matching tab (index = tab order).
+        JPanel buttons = new JPanel(new GridLayout(3, 2, 15, 15));
+        buttons.add(navButton("Book Appointment", 1));
+        buttons.add(navButton("My Appointments", 2));
+        buttons.add(navButton("Medical History", 3));
+        buttons.add(navButton("Billing", 4));
+        buttons.add(navButton("Give Feedback", 5));
+        buttons.add(navButton("Edit Profile", 6));
 
         JButton logoutButton = new JButton("Logout");
+        logoutButton.setFont(logoutButton.getFont().deriveFont(Font.BOLD, 14f));
         logoutButton.addActionListener(e -> {
             dispose();
             new LoginGUI().setVisible(true);
         });
-        panel.add(logoutButton);
+
+        panel.add(header, BorderLayout.NORTH);
+        panel.add(buttons, BorderLayout.CENTER);
+        panel.add(logoutButton, BorderLayout.SOUTH);
         return panel;
+    }
+
+    /** A large dashboard button that opens the tab at the given index. */
+    private JButton navButton(String label, int tabIndex) {
+        JButton button = new JButton(label);
+        button.setFont(button.getFont().deriveFont(Font.BOLD, 14f));
+        button.addActionListener(e -> tabs.setSelectedIndex(tabIndex));
+        return button;
     }
 
     private JPanel buildBookTab() {
