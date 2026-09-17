@@ -5,9 +5,17 @@
 package hms;
 
 /**
+ * A patient is a user whose role is fixed to PATIENT. Inherits all
+ * identity fields and profile editing from user; the role string matches
+ * the value stored in users.txt so login/role checks compare correctly.
  *
  * @author litya
  */
-public class patient {
-    
+public class patient extends user {
+
+    public static final String ROLE = "PATIENT";
+
+    public patient(String userId, String username, String password, String name) {
+        super(userId, username, password, name, ROLE);
+    }
 }

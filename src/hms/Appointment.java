@@ -107,6 +107,15 @@ public class Appointment {
     }
 
     /**
+     * True once the appointment's date/time has passed. Lets FeedbackService
+     * accept feedback for a past appointment even if a doctor has not yet
+     * marked it COMPLETED.
+     */
+    public boolean hasOccurred() {
+        return LocalDateTime.of(date, time).isBefore(LocalDateTime.now());
+    }
+
+    /**
      * Moves the appointment to a new date and time in one step, so the object
      * is never left half-updated (new date, old time). Status stays BOOKED.
      * Returns false and changes nothing if the 24-hour rule blocks it.
