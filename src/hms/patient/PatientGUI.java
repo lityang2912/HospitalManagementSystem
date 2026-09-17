@@ -1,5 +1,7 @@
 package hms.patient;
 
+import hms.LoginGUI;
+import hms.LoginService;
 import hms.Patient;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
@@ -48,6 +50,7 @@ public class PatientGUI extends JFrame {
     private final BillingService billingService;
     private final FeedbackService feedbackService;
     private final Map<String, String> doctors;
+    private final LoginService loginService;
 
     // Components that other tabs need to refresh
     private final DefaultTableModel appointmentsModel = readOnlyModel(
@@ -61,8 +64,14 @@ public class PatientGUI extends JFrame {
     private final JComboBox<String> feedbackApptBox = new JComboBox<>();
     private final JLabel upcomingLabel = new JLabel();
 
-    public PatientGUI(Patient patient) {
+    /**
+     * @param patient      the logged-in patient
+     * @param loginService the session's login service, so profile edits can be
+     *                     saved back to users.txt
+     */
+    public PatientGUI(Patient patient, LoginService loginService) {
         this.currentPatient = patient;
+        this.loginService = loginService;
         this.appointmentService = new AppointmentService();
         this.billingService = new BillingService();
         this.feedbackService = new FeedbackService();
@@ -118,6 +127,14 @@ public class PatientGUI extends JFrame {
         panel.add(upcomingLabel);
         panel.add(Box.createVerticalStrut(20));
         panel.add(help);
+        panel.add(Box.createVerticalStrut(30));
+
+        JButton logoutButton = new JButton("Logout");
+        logoutButton.addActionListener(e -> {
+            dispose();
+            new LoginGUI().setVisible(true);
+        });
+        panel.add(logoutButton);
         return panel;
     }
 
@@ -351,8 +368,8 @@ public class PatientGUI extends JFrame {
             currentPatient.setPassword(password);
             currentPatient.setName(name);
             setTitle("Patient Dashboard - " + name);
-            // TODO: persist to users.txt once Member 1's user file handler exists.
-            showInfo("Profile updated for this session.");
+            loginService.saveAll();
+            showInfo("Profile saved.");
         });
 
         panel.add(form, BorderLayout.NORTH);
@@ -488,12 +505,10 @@ public class PatientGUI extends JFrame {
         JOptionPane.showMessageDialog(this, message, "HMS", JOptionPane.ERROR_MESSAGE);
     }
 
-    /**
-     * Test launcher for this module only, until the login screen exists.
-     * Uses the P001 record from users.txt.
-     */
+    /** Test launcher for this module only: skips the login screen and opens as P001. */
     public static void main(String[] args) {
-        Patient testPatient = new Patient("P001", "patient1", "sarah5528", "Sarah");
-        javax.swing.SwingUtilities.invokeLater(() -> new PatientGUI(testPatient).setVisible(true));
+        LoginService loginService = new LoginService();
+        Patient testPatient = (Patient) loginService.login("patient1", "sarah5528");
+        javax.swing.SwingUtilities.invokeLater(() -> new PatientGUI(testPatient, loginService).setVisible(true));
     }
 }
