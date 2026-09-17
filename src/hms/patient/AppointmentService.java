@@ -3,6 +3,7 @@ package hms.patient;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import hms.IdGenerator;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -120,7 +121,7 @@ public class AppointmentService {
         if (!isSlotFree(doctorId, date, time)) {
             throw new IllegalArgumentException("That slot is already booked. Please choose another.");
         }
-        Appointment appointment = new Appointment(generateNextId(), patientId, doctorId, date, time);
+        Appointment appointment = new Appointment(IdGenerator.next(ID_PREFIX, appointments), patientId, doctorId, date, time);
         appointments.add(appointment);
         fileHandler.saveAll(appointments);
         return appointment;
@@ -181,17 +182,4 @@ public class AppointmentService {
         return appointment;
     }
 
-    /**
-     * Next ID in the A001 style: find the highest numeric part in use and
-     * add one. Cancelled appointments are never removed, so IDs are never
-     * reused.
-     */
-    private String generateNextId() {
-        int max = 0;
-        for (Appointment a : appointments) {
-            String digits = a.getAppointmentId().substring(ID_PREFIX.length());
-            max = Math.max(max, Integer.parseInt(digits));
-        }
-        return String.format("%s%03d", ID_PREFIX, max + 1);
-    }
 }

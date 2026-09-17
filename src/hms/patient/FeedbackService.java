@@ -1,5 +1,6 @@
 package hms.patient;
 
+import hms.IdGenerator;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,7 +53,7 @@ public class FeedbackService {
         if (!appointment.getStatus().equals(Appointment.COMPLETED) && !appointment.hasOccurred()) {
             throw new IllegalArgumentException("You can rate a consultation only after it has taken place.");
         }
-        Feedback feedback = new Feedback(generateNextId(), appointment.getAppointmentId(), rating, comment);
+        Feedback feedback = new Feedback(IdGenerator.next(ID_PREFIX, feedbackList), appointment.getAppointmentId(), rating, comment);
         feedbackList.add(feedback);
         fileHandler.saveAll(feedbackList);
         return feedback;
@@ -84,11 +85,4 @@ public class FeedbackService {
         return new ArrayList<>(feedbackList);
     }
 
-    private String generateNextId() {
-        int max = 0;
-        for (Feedback f : feedbackList) {
-            max = Math.max(max, Integer.parseInt(f.getFeedbackId().substring(ID_PREFIX.length())));
-        }
-        return String.format("%s%03d", ID_PREFIX, max + 1);
-    }
 }

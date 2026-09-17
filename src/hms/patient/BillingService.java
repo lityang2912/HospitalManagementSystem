@@ -1,5 +1,6 @@
 package hms.patient;
 
+import hms.IdGenerator;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,7 +39,7 @@ public class BillingService {
             throw new IllegalArgumentException(
                     "Appointment " + appointment.getAppointmentId() + " has already been paid.");
         }
-        Billing bill = new Billing(generateNextId(), appointment.getAppointmentId(), CONSULTATION_RATE);
+        Billing bill = new Billing(IdGenerator.next(ID_PREFIX, bills), appointment.getAppointmentId(), CONSULTATION_RATE);
         bills.add(bill);
         fileHandler.saveAll(bills);
         return bill;
@@ -74,11 +75,4 @@ public class BillingService {
         return new ArrayList<>(bills);
     }
 
-    private String generateNextId() {
-        int max = 0;
-        for (Billing b : bills) {
-            max = Math.max(max, Integer.parseInt(b.getBillingId().substring(ID_PREFIX.length())));
-        }
-        return String.format("%s%03d", ID_PREFIX, max + 1);
-    }
 }

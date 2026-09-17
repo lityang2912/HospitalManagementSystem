@@ -1,5 +1,6 @@
 package hms.patient;
 
+import hms.Identifiable;
 import java.time.LocalDate;
 
 /**
@@ -11,7 +12,7 @@ import java.time.LocalDate;
  *
  * @author Yousef
  */
-public class Billing {
+public class Billing implements Identifiable {
 
     private final String billingId;
     private final String appointmentId;
@@ -43,6 +44,11 @@ public class Billing {
     }
 
     public String getBillingId() {
+        return billingId;
+    }
+
+    @Override
+    public String getId() {
         return billingId;
     }
 

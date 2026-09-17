@@ -8,7 +8,7 @@ package hms;
  *
  * @author litya
  */
-public class user {
+public class user implements Identifiable {
     
     private String userId;
     private String username;
@@ -25,6 +25,11 @@ public class user {
     }
     
     public String getUserId(){
+        return userId;
+    }
+
+    @Override
+    public String getId(){
         return userId;
     }
     

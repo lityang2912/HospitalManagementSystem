@@ -70,7 +70,7 @@ public class LoginService {
         if (usernameExists(username)) {
             throw new IllegalArgumentException("Username \"" + username + "\" is already taken.");
         }
-        Patient patient = new Patient(generateNextId("P"), username, password, name);
+        Patient patient = new Patient(IdGenerator.next("P", users), username, password, name);
         users.add(patient);
         saveAll();
         return patient;
@@ -85,21 +85,6 @@ public class LoginService {
         return false;
     }
 
-    /** Next ID for a prefix, e.g. "P" -> P002 if P001 is the highest existing. */
-    private String generateNextId(String prefix) {
-        int max = 0;
-        for (user u : users) {
-            String id = u.getUserId();
-            if (id.startsWith(prefix)) {
-                try {
-                    max = Math.max(max, Integer.parseInt(id.substring(prefix.length())));
-                } catch (NumberFormatException ignored) {
-                    // an ID that doesn't follow the P001 pattern is skipped
-                }
-            }
-        }
-        return String.format("%s%03d", prefix, max + 1);
-    }
 
     /** Writes any in-memory changes (e.g. an edited profile) back to users.txt. */
     public void saveAll() {

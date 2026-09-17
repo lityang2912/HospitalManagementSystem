@@ -1,5 +1,6 @@
 package hms.patient;
 
+import hms.Identifiable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -14,7 +15,7 @@ import java.time.format.DateTimeFormatter;
  *
  * @author Yousef
  */
-public class Appointment {
+public class Appointment implements Identifiable {
 
     // Status constants: static because they belong to the class, not to any
     // one appointment; final so nobody can reassign them; public so the
@@ -66,6 +67,11 @@ public class Appointment {
     // ---------- Getters ----------
 
     public String getAppointmentId() {
+        return appointmentId;
+    }
+
+    @Override
+    public String getId() {
         return appointmentId;
     }
 

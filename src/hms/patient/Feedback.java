@@ -1,5 +1,6 @@
 package hms.patient;
 
+import hms.Identifiable;
 import java.time.LocalDate;
 
 /**
@@ -11,7 +12,7 @@ import java.time.LocalDate;
  *
  * @author Yousef
  */
-public class Feedback {
+public class Feedback implements Identifiable {
 
     public static final int MIN_RATING = 1;
     public static final int MAX_RATING = 5;
@@ -64,6 +65,11 @@ public class Feedback {
     }
 
     public String getFeedbackId() {
+        return feedbackId;
+    }
+
+    @Override
+    public String getId() {
         return feedbackId;
     }
 
