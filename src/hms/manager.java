@@ -11,6 +11,6 @@ package hms;
 public class manager extends user {
 
     public manager(String userId, String username, String password, String name) {
-        super(userId, username, password, name, "Medical Manager");
+        super(userId, username, password, name, UserFileHandler.ROLE_MANAGER);
     }
 }

@@ -13,9 +13,7 @@ package hms;
  */
 public class Patient extends user {
 
-    public static final String ROLE = "PATIENT";
-
     public Patient(String userId, String username, String password, String name) {
-        super(userId, username, password, name, ROLE);
+        super(userId, username, password, name, UserFileHandler.ROLE_PATIENT);
     }
 }
