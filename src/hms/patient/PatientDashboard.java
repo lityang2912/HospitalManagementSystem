@@ -40,21 +40,20 @@ public class PatientDashboard extends javax.swing.JFrame {
 
         // Handlers are added here, outside initComponents(), so the GUI
         // Builder can keep regenerating the layout without touching them.
-        bookButton.addActionListener(e -> openFeature(PatientGUI.TAB_BOOK));
-        appointmentsButton.addActionListener(e -> openFeature(PatientGUI.TAB_APPOINTMENTS));
-        historyButton.addActionListener(e -> openFeature(PatientGUI.TAB_HISTORY));
-        billingButton.addActionListener(e -> openFeature(PatientGUI.TAB_BILLING));
-        feedbackButton.addActionListener(e -> openFeature(PatientGUI.TAB_FEEDBACK));
-        profileButton.addActionListener(e -> openFeature(PatientGUI.TAB_PROFILE));
+        bookButton.addActionListener(e -> open(new BookingForm(currentPatient)));
+        appointmentsButton.addActionListener(e -> open(new AppointmentsForm(currentPatient)));
+        historyButton.addActionListener(e -> open(new HistoryForm(currentPatient)));
+        billingButton.addActionListener(e -> open(new BillingForm(currentPatient)));
+        feedbackButton.addActionListener(e -> open(new FeedbackForm(currentPatient)));
+        profileButton.addActionListener(e -> open(new ProfileForm(currentPatient, loginService)));
         logoutButton.addActionListener(e -> {
             dispose();
             new LoginGUI().setVisible(true);
         });
     }
 
-    /** Opens the feature window on the chosen tab; refreshes the welcome line when it closes. */
-    private void openFeature(int tab) {
-        PatientGUI window = new PatientGUI(currentPatient, loginService, tab);
+    /** Shows a feature form; refreshes the welcome line when it closes. */
+    private void open(javax.swing.JFrame window) {
         window.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override
             public void windowClosed(java.awt.event.WindowEvent e) {
