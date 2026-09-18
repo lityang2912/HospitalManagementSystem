@@ -1,6 +1,6 @@
 package hms;
 
-import hms.patient.PatientGUI;
+import hms.patient.PatientDashboard;
 import hms.patient.PatientRegisterGUI;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
@@ -91,7 +91,7 @@ public class LoginGUI extends JFrame {
     private void openDashboard(user u) {
         JFrame dashboard;
         if (u instanceof Patient) {
-            dashboard = new PatientGUI((Patient) u, loginService);
+            dashboard = new PatientDashboard((Patient) u, loginService);
         } else if (u instanceof manager) {
             dashboard = new ManagerGUI((manager) u);
         } else {

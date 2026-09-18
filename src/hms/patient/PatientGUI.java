@@ -1,6 +1,5 @@
 package hms.patient;
 
-import hms.LoginGUI;
 import hms.LoginService;
 import hms.Patient;
 import java.awt.BorderLayout;
@@ -30,11 +29,12 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SpinnerDateModel;
 import javax.swing.SpinnerNumberModel;
-import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
 /**
- * Patient dashboard: one window with a tab per patient feature.
+ * Patient feature window: one tab per feature, opened from PatientDashboard
+ * on the tab the patient chose. Closing it returns to the dashboard, which
+ * stays open behind it.
  *
  * The GUI never touches files or business rules directly. Every action
  * goes through a service; if the service throws IllegalArgumentException
@@ -44,6 +44,14 @@ import javax.swing.table.DefaultTableModel;
  * @author Yousef
  */
 public class PatientGUI extends JFrame {
+
+    // Tab indexes, used by PatientDashboard to open a specific feature
+    public static final int TAB_BOOK = 0;
+    public static final int TAB_APPOINTMENTS = 1;
+    public static final int TAB_HISTORY = 2;
+    public static final int TAB_BILLING = 3;
+    public static final int TAB_FEEDBACK = 4;
+    public static final int TAB_PROFILE = 5;
 
     private final Patient currentPatient;
     private final AppointmentService appointmentService;
@@ -62,7 +70,6 @@ public class PatientGUI extends JFrame {
     private final DefaultTableModel feedbackModel = readOnlyModel(
             "ID", "Appointment", "Rating", "Comment", "Date");
     private final JComboBox<String> feedbackApptBox = new JComboBox<>();
-    private final JLabel upcomingLabel = new JLabel();
     private final JTabbedPane tabs = new JTabbedPane();
 
     /**
@@ -70,7 +77,7 @@ public class PatientGUI extends JFrame {
      * @param loginService the session's login service, so profile edits can be
      *                     saved back to users.txt
      */
-    public PatientGUI(Patient patient, LoginService loginService) {
+    public PatientGUI(Patient patient, LoginService loginService, int openOnTab) {
         this.currentPatient = patient;
         this.loginService = loginService;
         this.appointmentService = new AppointmentService();
@@ -78,72 +85,32 @@ public class PatientGUI extends JFrame {
         this.feedbackService = new FeedbackService();
         this.doctors = DoctorDirectory.loadDoctors();
 
-        setTitle("Patient Dashboard - " + patient.getName());
+        setTitle("Patient Services - " + patient.getName());
         setSize(820, 560);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);   // closing returns to the dashboard
         setLocationRelativeTo(null);
 
-        tabs.addTab("Dashboard", buildDashboardTab());
         tabs.addTab("Book Appointment", buildBookTab());
         tabs.addTab("My Appointments", buildAppointmentsTab());
         tabs.addTab("Medical History", buildHistoryTab());
         tabs.addTab("Billing", buildBillingTab());
         tabs.addTab("Feedback", buildFeedbackTab());
         tabs.addTab("Profile", buildProfileTab());
-        add(tabs);
+        add(tabs, BorderLayout.CENTER);
 
+        JButton backButton = new JButton("Back to Dashboard");
+        backButton.addActionListener(e -> dispose());
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        footer.add(backButton);
+        add(footer, BorderLayout.SOUTH);
+
+        tabs.setSelectedIndex(openOnTab);
         refreshAll();
     }
 
     // =====================================================================
     // Tabs
     // =====================================================================
-
-    private JPanel buildDashboardTab() {
-        JPanel panel = new JPanel(new BorderLayout(10, 20));
-        panel.setBorder(BorderFactory.createEmptyBorder(30, 40, 30, 40));
-
-        JLabel welcome = new JLabel("Welcome, " + currentPatient.getName(), SwingConstants.CENTER);
-        welcome.setFont(welcome.getFont().deriveFont(Font.BOLD, 22f));
-        JLabel id = new JLabel("Patient ID: " + currentPatient.getUserId(), SwingConstants.CENTER);
-        upcomingLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        upcomingLabel.setFont(upcomingLabel.getFont().deriveFont(15f));
-
-        JPanel header = new JPanel(new GridLayout(3, 1, 0, 6));
-        header.add(welcome);
-        header.add(id);
-        header.add(upcomingLabel);
-
-        // One button per feature, same style as the Manager dashboard.
-        // Each button just switches to the matching tab (index = tab order).
-        JPanel buttons = new JPanel(new GridLayout(3, 2, 15, 15));
-        buttons.add(navButton("Book Appointment", 1));
-        buttons.add(navButton("My Appointments", 2));
-        buttons.add(navButton("Medical History", 3));
-        buttons.add(navButton("Billing", 4));
-        buttons.add(navButton("Give Feedback", 5));
-        buttons.add(navButton("Edit Profile", 6));
-
-        JButton logoutButton = new JButton("Logout");
-        logoutButton.setFont(logoutButton.getFont().deriveFont(Font.BOLD, 14f));
-        logoutButton.addActionListener(e -> {
-            dispose();
-            new LoginGUI().setVisible(true);
-        });
-
-        panel.add(header, BorderLayout.NORTH);
-        panel.add(buttons, BorderLayout.CENTER);
-        panel.add(logoutButton, BorderLayout.SOUTH);
-        return panel;
-    }
-
-    /** A large dashboard button that opens the tab at the given index. */
-    private JButton navButton(String label, int tabIndex) {
-        JButton button = new JButton(label);
-        button.setFont(button.getFont().deriveFont(Font.BOLD, 14f));
-        button.addActionListener(e -> tabs.setSelectedIndex(tabIndex));
-        return button;
-    }
 
     private JPanel buildBookTab() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
@@ -374,7 +341,7 @@ public class PatientGUI extends JFrame {
             currentPatient.setUsername(username);
             currentPatient.setPassword(password);
             currentPatient.setName(name);
-            setTitle("Patient Dashboard - " + name);
+            setTitle("Patient Services - " + name);
             loginService.saveAll();
             showInfo("Profile saved.");
         });
@@ -394,7 +361,6 @@ public class PatientGUI extends JFrame {
         appointmentsModel.setRowCount(0);
         historyModel.setRowCount(0);
         feedbackApptBox.removeAllItems();
-        int upcoming = 0;
         for (Appointment a : mine) {
             String doctor = doctorLabel(a.getDoctorId());
             appointmentsModel.addRow(new Object[]{
@@ -404,14 +370,10 @@ public class PatientGUI extends JFrame {
                 historyModel.addRow(new Object[]{
                     a.getAppointmentId(), doctor, a.getDate(), a.getTime(), a.getStatus(), "-"});
             }
-            if (a.getStatus().equals(Appointment.BOOKED) && !a.hasOccurred()) {
-                upcoming++;
-            }
             if (feedbackService.canGiveFeedback(a)) {
                 feedbackApptBox.addItem(a.getAppointmentId() + " - " + doctor + " on " + a.getDate());
             }
         }
-        upcomingLabel.setText("You have " + upcoming + " upcoming appointment" + (upcoming == 1 ? "" : "s") + ".");
 
         billingModel.setRowCount(0);
         for (Billing b : billingService.getBillsForAppointments(mine)) {
@@ -516,6 +478,6 @@ public class PatientGUI extends JFrame {
     public static void main(String[] args) {
         LoginService loginService = new LoginService();
         Patient testPatient = (Patient) loginService.login("patient1", "sarah5528");
-        javax.swing.SwingUtilities.invokeLater(() -> new PatientGUI(testPatient, loginService).setVisible(true));
+        javax.swing.SwingUtilities.invokeLater(() -> new PatientGUI(testPatient, loginService, TAB_BOOK).setVisible(true));
     }
 }

@@ -95,7 +95,7 @@ public class PatientRegisterGUI extends JFrame {
                         "Welcome, " + patient.getName() + "!\nYour patient ID is " + patient.getUserId()
                         + ".\nYou are now logged in.",
                         "Registration successful", JOptionPane.INFORMATION_MESSAGE);
-                new PatientGUI(patient, loginService).setVisible(true);
+                new PatientDashboard(patient, loginService).setVisible(true);
                 loginWindow.dispose();
                 dispose();
             } catch (IllegalArgumentException ex) {
