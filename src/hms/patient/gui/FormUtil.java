@@ -1,4 +1,6 @@
-package hms.patient;
+package hms.patient.gui;
+
+import hms.patient.*;
 
 import java.awt.Component;
 import java.awt.Font;

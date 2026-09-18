@@ -1,4 +1,6 @@
-package hms.patient;
+package hms.patient.gui;
+
+import hms.patient.*;
 
 import hms.LoginService;
 import hms.Patient;

@@ -1,4 +1,6 @@
-package hms.patient;
+package hms.patient.gui;
+
+import hms.patient.*;
 
 import hms.Patient;
 import java.util.List;

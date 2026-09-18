@@ -1,7 +1,7 @@
 package hms;
 
-import hms.patient.PatientDashboard;
-import hms.patient.PatientRegisterGUI;
+import hms.patient.gui.PatientDashboard;
+import hms.patient.gui.PatientRegisterGUI;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Font;
