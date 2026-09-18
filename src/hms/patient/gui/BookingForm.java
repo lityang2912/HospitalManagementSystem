@@ -1,9 +1,7 @@
 package hms.patient.gui;
 
-import hms.patient.*;
-
-import hms.LoginService;
 import hms.Patient;
+import hms.patient.*;
 import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;

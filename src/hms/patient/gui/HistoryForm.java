@@ -1,8 +1,7 @@
 package hms.patient.gui;
 
-import hms.patient.*;
-
 import hms.Patient;
+import hms.patient.*;
 import java.util.Map;
 import javax.swing.table.DefaultTableModel;
 

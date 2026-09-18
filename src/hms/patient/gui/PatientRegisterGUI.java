@@ -1,33 +1,19 @@
 package hms.patient.gui;
 
-import hms.patient.*;
-
 import hms.LoginService;
 import hms.Patient;
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.GridLayout;
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JPasswordField;
-import javax.swing.JTextField;
-import javax.swing.SwingConstants;
+
 
 /**
- * Self-registration form for new patients. On success the patient is
- * logged in straight away and taken to their dashboard.
- *
- * Validation and ID generation live in LoginService; this class only
- * collects input and shows the result.
+ * New Patient Registration screen (designed in the NetBeans GUI Builder). Layout lives
+ * in initComponents(); all behaviour is wired after it and goes through the
+ * services, so this class holds no business rules.
  *
  * @author Yousef
  */
-public class PatientRegisterGUI extends JFrame {
+public class PatientRegisterGUI extends javax.swing.JFrame {
+
 
     private final LoginService loginService;
     private final JFrame loginWindow;
@@ -40,70 +26,148 @@ public class PatientRegisterGUI extends JFrame {
     public PatientRegisterGUI(LoginService loginService, JFrame loginWindow) {
         this.loginService = loginService;
         this.loginWindow = loginWindow;
-
-        setTitle("New Patient Registration");
-        setSize(400, 320);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        initComponents();
         setLocationRelativeTo(loginWindow);
         setResizable(false);
-
-        JLabel title = new JLabel("Create your patient account", SwingConstants.CENTER);
-        title.setFont(title.getFont().deriveFont(Font.BOLD, 16f));
-
-        JTextField nameField = new JTextField();
-        JTextField usernameField = new JTextField();
-        JPasswordField passwordField = new JPasswordField();
-        JPasswordField confirmField = new JPasswordField();
-
-        JPanel form = new JPanel(new GridLayout(4, 2, 10, 10));
-        form.add(new JLabel("Full name:"));
-        form.add(nameField);
-        form.add(new JLabel("Username:"));
-        form.add(usernameField);
-        form.add(new JLabel("Password:"));
-        form.add(passwordField);
-        form.add(new JLabel("Confirm password:"));
-        form.add(confirmField);
-
-        JButton registerButton = new JButton("Register");
-        JButton cancelButton = new JButton("Cancel");
-        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        buttons.add(cancelButton);
-        buttons.add(registerButton);
-
-        JPanel panel = new JPanel(new BorderLayout(10, 20));
-        panel.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
-        panel.add(title, BorderLayout.NORTH);
-        panel.add(form, BorderLayout.CENTER);
-        panel.add(buttons, BorderLayout.SOUTH);
-        add(panel);
+        FormUtil.styleTitle(titleLabel);
         getRootPane().setDefaultButton(registerButton);
 
+        registerButton.addActionListener(e -> register());
         cancelButton.addActionListener(e -> dispose());
-
-        registerButton.addActionListener(e -> {
-            String password = new String(passwordField.getPassword());
-            String confirm = new String(confirmField.getPassword());
-            if (!password.equals(confirm)) {
-                JOptionPane.showMessageDialog(this, "Passwords do not match.",
-                        "Registration", JOptionPane.ERROR_MESSAGE);
-                confirmField.setText("");
-                return;
-            }
-            try {
-                Patient patient = loginService.registerPatient(
-                        usernameField.getText(), password, nameField.getText());
-                JOptionPane.showMessageDialog(this,
-                        "Welcome, " + patient.getName() + "!\nYour patient ID is " + patient.getUserId()
-                        + ".\nYou are now logged in.",
-                        "Registration successful", JOptionPane.INFORMATION_MESSAGE);
-                new PatientDashboard(patient, loginService).setVisible(true);
-                loginWindow.dispose();
-                dispose();
-            } catch (IllegalArgumentException ex) {
-                JOptionPane.showMessageDialog(this, ex.getMessage(),
-                        "Registration", JOptionPane.ERROR_MESSAGE);
-            }
-        });
     }
+
+    private void register() {
+        String password = new String(passwordField.getPassword());
+        String confirm = new String(confirmField.getPassword());
+        if (!password.equals(confirm)) {
+            FormUtil.error(this, "Passwords do not match.");
+            confirmField.setText("");
+            return;
+        }
+        try {
+            Patient patient = loginService.registerPatient(usernameField.getText(), password, nameField.getText());
+            FormUtil.info(this, "Welcome, " + patient.getName() + "!\nYour patient ID is " + patient.getUserId()
+                    + ".\nYou are now logged in.");
+            new PatientDashboard(patient, loginService).setVisible(true);
+            loginWindow.dispose();
+            dispose();
+        } catch (IllegalArgumentException ex) {
+            FormUtil.error(this, ex.getMessage());
+        }
+    }
+
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        titleLabel = new javax.swing.JLabel();
+        nameLabel = new javax.swing.JLabel();
+        nameField = new javax.swing.JTextField();
+        usernameLabel = new javax.swing.JLabel();
+        usernameField = new javax.swing.JTextField();
+        passwordLabel = new javax.swing.JLabel();
+        passwordField = new javax.swing.JPasswordField();
+        confirmLabel = new javax.swing.JLabel();
+        confirmField = new javax.swing.JPasswordField();
+        registerButton = new javax.swing.JButton();
+        cancelButton = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("New Patient Registration");
+
+        titleLabel.setText("Create your patient account");
+        titleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
+        nameLabel.setText("Full name:");
+
+        usernameLabel.setText("Username:");
+
+        passwordLabel.setText("Password:");
+
+        confirmLabel.setText("Confirm password:");
+
+        registerButton.setText("Register");
+
+        cancelButton.setText("Cancel");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(titleLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 560, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(nameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(nameField, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(usernameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(usernameField, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(passwordLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(passwordField, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(confirmLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(confirmField, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(registerButton, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
+                        .addGap(12, 12, 12)
+                        .addComponent(cancelButton, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(30, 30, 30))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(titleLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(nameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(nameField, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(usernameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(usernameField, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(passwordLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(confirmLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(confirmField, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(registerButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cancelButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(30, 30, 30))
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton cancelButton;
+    private javax.swing.JPasswordField confirmField;
+    private javax.swing.JLabel confirmLabel;
+    private javax.swing.JTextField nameField;
+    private javax.swing.JLabel nameLabel;
+    private javax.swing.JPasswordField passwordField;
+    private javax.swing.JLabel passwordLabel;
+    private javax.swing.JButton registerButton;
+    private javax.swing.JLabel titleLabel;
+    private javax.swing.JTextField usernameField;
+    private javax.swing.JLabel usernameLabel;
+    // End of variables declaration//GEN-END:variables
 }
