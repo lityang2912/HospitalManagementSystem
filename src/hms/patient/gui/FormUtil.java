@@ -2,7 +2,9 @@ package hms.patient.gui;
 
 import hms.patient.*;
 
+import java.awt.Color;
 import java.awt.Component;
+import java.awt.Container;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.time.LocalDate;
@@ -15,6 +17,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerDateModel;
@@ -26,7 +29,7 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author Yousef
  */
-final class FormUtil {
+public final class FormUtil {
 
     private FormUtil() {
     }
@@ -36,8 +39,42 @@ final class FormUtil {
         void accept(LocalDate date, LocalTime time);
     }
 
-    static void styleTitle(JLabel label) {
-        label.setFont(label.getFont().deriveFont(Font.BOLD, 18f));
+    // ---------- Theme (change the palette here and every form follows) ----------
+
+    static final Color BACKGROUND = new Color(244, 247, 251);   // very light blue-grey
+    static final Color PRIMARY = new Color(38, 120, 160);       // teal-blue buttons
+    static final Color PRIMARY_TEXT = Color.WHITE;
+    static final Color DANGER = new Color(178, 60, 60);         // Log out / Cancel
+    static final Color TITLE_TEXT = new Color(30, 60, 90);
+
+    public static void styleTitle(JLabel label) {
+        label.setFont(label.getFont().deriveFont(Font.BOLD, 20f));
+        label.setForeground(TITLE_TEXT);
+    }
+
+    /** Colours the frame background and every button inside it. */
+    public static void applyTheme(JFrame frame) {
+        frame.getContentPane().setBackground(BACKGROUND);
+        styleButtons(frame.getContentPane());
+    }
+
+    private static void styleButtons(Container container) {
+        for (Component c : container.getComponents()) {
+            if (c instanceof JButton) {
+                JButton b = (JButton) c;
+                String text = b.getText().toLowerCase();
+                boolean danger = text.contains("log out") || text.contains("cancel");
+                b.setBackground(danger ? DANGER : PRIMARY);
+                b.setForeground(PRIMARY_TEXT);
+                b.setFont(b.getFont().deriveFont(Font.BOLD, 14f));
+                b.setFocusPainted(false);
+                b.setContentAreaFilled(false);   // Windows look-and-feel ignores background otherwise
+                b.setOpaque(true);
+                b.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 16, 8, 16));
+            } else if (c instanceof Container) {
+                styleButtons((Container) c);
+            }
+        }
     }
 
     static void info(Component parent, String message) {

@@ -21,6 +21,7 @@ public class BillingForm extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);
+        FormUtil.applyTheme(this);
         billingTable.setModel(model);
         backButton.addActionListener(e -> dispose());
 

@@ -28,6 +28,7 @@ public class BookingForm extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);
+        FormUtil.applyTheme(this);
 
         for (Map.Entry<String, String> d : doctors.entrySet()) {
             doctorBox.addItem(d.getKey() + " - " + d.getValue());

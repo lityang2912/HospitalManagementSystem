@@ -27,6 +27,7 @@ public class AppointmentsForm extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);
+        FormUtil.applyTheme(this);
         appointmentsTable.setModel(model);
 
         refreshButton.addActionListener(e -> refresh());

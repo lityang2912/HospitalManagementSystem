@@ -2,7 +2,6 @@ package hms;
 
 import hms.patient.gui.PatientDashboard;
 import hms.patient.gui.PatientRegisterGUI;
-import java.awt.Font;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
@@ -23,7 +22,8 @@ public class LoginGUI extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         setResizable(false);
-        titleLabel.setFont(titleLabel.getFont().deriveFont(Font.BOLD, 18f));
+        hms.patient.gui.FormUtil.styleTitle(titleLabel);
+        hms.patient.gui.FormUtil.applyTheme(this);
         getRootPane().setDefaultButton(loginButton);   // Enter = Login
 
         loginButton.addActionListener(e -> login());

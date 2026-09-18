@@ -30,6 +30,7 @@ public class PatientRegisterGUI extends javax.swing.JFrame {
         setLocationRelativeTo(loginWindow);
         setResizable(false);
         FormUtil.styleTitle(titleLabel);
+        FormUtil.applyTheme(this);
         getRootPane().setDefaultButton(registerButton);
 
         registerButton.addActionListener(e -> register());

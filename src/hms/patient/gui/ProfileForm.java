@@ -24,6 +24,7 @@ public class ProfileForm extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);
+        FormUtil.applyTheme(this);
 
         usernameField.setText(patient.getUsername());
         passwordField.setText(patient.getPassword());

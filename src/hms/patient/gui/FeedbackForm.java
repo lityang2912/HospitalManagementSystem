@@ -29,6 +29,7 @@ public class FeedbackForm extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);
+        FormUtil.applyTheme(this);
         feedbackTable.setModel(model);
         ratingSpinner.setModel(new SpinnerNumberModel(Feedback.MAX_RATING, Feedback.MIN_RATING, Feedback.MAX_RATING, 1));
         commentArea.setLineWrap(true);

@@ -27,25 +27,31 @@
           <Group type="102" attributes="0">
               <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="welcomeLabel" min="-1" pref="500" max="32767" attributes="0"/>
+                  <Component id="welcomeLabel" min="-1" pref="600" max="32767" attributes="0"/>
                   <Group type="102" attributes="0">
-                      <Component id="bookButton" min="-1" pref="240" max="32767" attributes="0"/>
-                      <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-                      <Component id="appointmentsButton" min="-1" pref="240" max="32767" attributes="0"/>
-                  </Group>
-                  <Group type="102" attributes="0">
-                      <Component id="historyButton" min="-1" pref="240" max="32767" attributes="0"/>
-                      <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-                      <Component id="billingButton" min="-1" pref="240" max="32767" attributes="0"/>
-                  </Group>
-                  <Group type="102" attributes="0">
-                      <Component id="feedbackButton" min="-1" pref="240" max="32767" attributes="0"/>
-                      <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-                      <Component id="profileButton" min="-1" pref="240" max="32767" attributes="0"/>
+                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Component id="bookButton" min="-2" pref="280" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
+                              <Component id="appointmentsButton" min="-2" pref="280" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" attributes="0">
+                              <Component id="historyButton" min="-2" pref="280" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
+                              <Component id="billingButton" min="-2" pref="280" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" attributes="0">
+                              <Component id="feedbackButton" min="-2" pref="280" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
+                              <Component id="profileButton" min="-2" pref="280" max="-2" attributes="0"/>
+                          </Group>
+                      </Group>
+                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                   </Group>
                   <Group type="102" attributes="0">
                       <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-                      <Component id="logoutButton" min="-2" pref="160" max="-2" attributes="0"/>
+                      <Component id="logoutButton" min="-2" pref="200" max="-2" attributes="0"/>
                       <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                   </Group>
               </Group>
@@ -58,24 +64,24 @@
           <Group type="102" attributes="0">
               <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
               <Component id="welcomeLabel" min="-2" pref="40" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="bookButton" alignment="3" min="-2" pref="50" max="-2" attributes="0"/>
-                  <Component id="appointmentsButton" alignment="3" min="-2" pref="50" max="-2" attributes="0"/>
+                  <Component id="bookButton" alignment="3" min="-2" pref="60" max="-2" attributes="0"/>
+                  <Component id="appointmentsButton" alignment="3" min="-2" pref="60" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="historyButton" alignment="3" min="-2" pref="50" max="-2" attributes="0"/>
-                  <Component id="billingButton" alignment="3" min="-2" pref="50" max="-2" attributes="0"/>
+                  <Component id="historyButton" alignment="3" min="-2" pref="60" max="-2" attributes="0"/>
+                  <Component id="billingButton" alignment="3" min="-2" pref="60" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="feedbackButton" alignment="3" min="-2" pref="50" max="-2" attributes="0"/>
-                  <Component id="profileButton" alignment="3" min="-2" pref="50" max="-2" attributes="0"/>
+                  <Component id="feedbackButton" alignment="3" min="-2" pref="60" max="-2" attributes="0"/>
+                  <Component id="profileButton" alignment="3" min="-2" pref="60" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace min="-2" pref="35" max="32767" attributes="0"/>
-              <Component id="logoutButton" min="-2" pref="40" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
+              <Component id="logoutButton" min="-2" pref="44" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="30" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>

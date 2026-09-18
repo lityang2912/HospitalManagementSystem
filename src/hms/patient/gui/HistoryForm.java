@@ -23,6 +23,7 @@ public class HistoryForm extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);
+        FormUtil.applyTheme(this);
         historyTable.setModel(model);
         backButton.addActionListener(e -> dispose());
 
