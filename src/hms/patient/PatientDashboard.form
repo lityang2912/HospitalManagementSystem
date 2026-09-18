@@ -83,11 +83,6 @@
   <SubComponents>
     <Component class="javax.swing.JLabel" name="welcomeLabel">
       <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <FontInfo relative="true">
-            <Font bold="true" component="welcomeLabel" property="font" relativeSize="true" size="6"/>
-          </FontInfo>
-        </Property>
         <Property name="horizontalAlignment" type="int" value="0"/>
         <Property name="text" type="java.lang.String" value="Welcome"/>
       </Properties>

@@ -35,6 +35,7 @@ public class PatientDashboard extends javax.swing.JFrame {
 
         setTitle("Patient Dashboard - " + patient.getName());
         setLocationRelativeTo(null);
+        welcomeLabel.setFont(welcomeLabel.getFont().deriveFont(java.awt.Font.BOLD, 20f));
         refreshWelcome();
 
         // Handlers are added here, outside initComponents(), so the GUI
@@ -97,7 +98,6 @@ public class PatientDashboard extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Patient Dashboard");
 
-        welcomeLabel.setFont(welcomeLabel.getFont().deriveFont(welcomeLabel.getFont().getStyle() | java.awt.Font.BOLD, welcomeLabel.getFont().getSize()+6));
         welcomeLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         welcomeLabel.setText("Welcome");
 
