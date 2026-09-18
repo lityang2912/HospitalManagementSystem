@@ -58,22 +58,78 @@ public class LoginService {
     public Patient registerPatient(String username, String password, String name) {
         username = username.trim();
         name = name.trim();
+        validateProfile(username, password, name, null);
+        Patient patient = new Patient(IdGenerator.next("P", users), username, password, name);
+        users.add(patient);
+        saveAll();
+        return patient;
+    }
+
+    /**
+     * Applies edits to an existing account and saves users.txt. Same rules
+     * as registration, except the user's own current username is not
+     * counted as "taken".
+     */
+    public void updateProfile(user account, String username, String password, String name) {
+        username = username.trim();
+        name = name.trim();
+        validateProfile(username, password, name, account);
+        account.setUsername(username);
+        account.setPassword(password);
+        account.setName(name);
+        saveAll();
+    }
+
+    // ---------- Validation rules (one place, used by every screen) ----------
+
+    public static final int MIN_PASSWORD_LENGTH = 6;
+
+    /**
+     * Throws IllegalArgumentException with a readable message if any field
+     * breaks the rules. {@code self} is the account being edited (so its own
+     * username is allowed), or null when registering.
+     */
+    private void validateProfile(String username, String password, String name, user self) {
         if (username.isEmpty() || password.isEmpty() || name.isEmpty()) {
             throw new IllegalArgumentException("Username, password and name are all required.");
         }
         if (username.contains(",") || password.contains(",") || name.contains(",")) {
             throw new IllegalArgumentException("Commas are not allowed in username, password or name.");
         }
-        if (password.length() < 4) {
-            throw new IllegalArgumentException("Password must be at least 4 characters.");
+        if (username.contains(" ")) {
+            throw new IllegalArgumentException("Username cannot contain spaces.");
         }
-        if (usernameExists(username)) {
+        validatePassword(password);
+        boolean sameAsOwn = self != null && self.getUsername().equalsIgnoreCase(username);
+        if (!sameAsOwn && usernameExists(username)) {
             throw new IllegalArgumentException("Username \"" + username + "\" is already taken.");
         }
-        Patient patient = new Patient(IdGenerator.next("P", users), username, password, name);
-        users.add(patient);
-        saveAll();
-        return patient;
+    }
+
+    /**
+     * Password policy: at least MIN_PASSWORD_LENGTH characters, containing
+     * at least one letter and one digit, no spaces.
+     */
+    public static void validatePassword(String password) {
+        if (password.length() < MIN_PASSWORD_LENGTH) {
+            throw new IllegalArgumentException(
+                    "Password must be at least " + MIN_PASSWORD_LENGTH + " characters.");
+        }
+        if (password.contains(" ")) {
+            throw new IllegalArgumentException("Password cannot contain spaces.");
+        }
+        boolean hasLetter = false;
+        boolean hasDigit = false;
+        for (char c : password.toCharArray()) {
+            if (Character.isLetter(c)) {
+                hasLetter = true;
+            } else if (Character.isDigit(c)) {
+                hasDigit = true;
+            }
+        }
+        if (!hasLetter || !hasDigit) {
+            throw new IllegalArgumentException("Password must contain both letters and numbers.");
+        }
     }
 
     public boolean usernameExists(String username) {

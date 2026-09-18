@@ -34,27 +34,16 @@ public class ProfileForm extends javax.swing.JFrame {
     }
 
     private void save() {
-        String username = usernameField.getText().trim();
-        String password = new String(passwordField.getPassword()).trim();
-        String name = nameField.getText().trim();
-        if (username.isEmpty() || password.isEmpty() || name.isEmpty()) {
-            FormUtil.error(this, "Username, password and name cannot be empty.");
-            return;
+        try {
+            loginService.updateProfile(currentPatient,
+                    usernameField.getText(),
+                    new String(passwordField.getPassword()),
+                    nameField.getText());
+            FormUtil.info(this, "Profile saved.");
+            dispose();
+        } catch (IllegalArgumentException ex) {
+            FormUtil.error(this, ex.getMessage());
         }
-        if (username.contains(",") || password.contains(",") || name.contains(",")) {
-            FormUtil.error(this, "Commas are not allowed.");
-            return;
-        }
-        if (!username.equalsIgnoreCase(currentPatient.getUsername()) && loginService.usernameExists(username)) {
-            FormUtil.error(this, "Username \"" + username + "\" is already taken.");
-            return;
-        }
-        currentPatient.setUsername(username);
-        currentPatient.setPassword(password);
-        currentPatient.setName(name);
-        loginService.saveAll();
-        FormUtil.info(this, "Profile saved.");
-        dispose();
     }
 
 
