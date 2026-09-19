@@ -34,6 +34,11 @@ public class DoctorGUI extends JFrame {
         });
         JButton vitalSignsButton = new JButton("Patient Vital Signs");
         JButton consultationButton = new JButton("Consultation Notes");
+        consultationButton.addActionListener(e -> {
+        ConsultationNotesGUI window =
+            new ConsultationNotesGUI(currentDoctor);
+        window.setVisible(true);
+         });
         JButton prescriptionButton = new JButton("Medication Prescription");
         JButton requestButton = new JButton("Lab / X-Ray Request");
         JButton logoutButton = new JButton("Logout");
