@@ -28,6 +28,10 @@ public class DoctorGUI extends JFrame {
         );
 
         JButton editProfileButton = new JButton("Edit Profile");
+        editProfileButton.addActionListener(e -> {
+        EditDoctorProfileGUI window = new EditDoctorProfileGUI(currentDoctor);
+        window.setVisible(true);
+        });
         JButton vitalSignsButton = new JButton("Patient Vital Signs");
         JButton consultationButton = new JButton("Consultation Notes");
         JButton prescriptionButton = new JButton("Medication Prescription");
