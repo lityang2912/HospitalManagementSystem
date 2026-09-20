@@ -96,6 +96,17 @@ public class AppointmentService {
         return result;
     }
 
+    /** For the doctor module: this doctor's appointments (all statuses), e.g. today's consultation list. */
+    public List<Appointment> getAppointmentsForDoctor(String doctorId) {
+        List<Appointment> result = new ArrayList<>();
+        for (Appointment a : appointments) {
+            if (a.getDoctorId().equals(doctorId)) {
+                result.add(a);
+            }
+        }
+        return result;
+    }
+
     public Appointment findById(String appointmentId) {
         for (Appointment a : appointments) {
             if (a.getAppointmentId().equals(appointmentId)) {
