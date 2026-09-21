@@ -26,7 +26,6 @@ public class PatientRegisterGUI extends javax.swing.JFrame {
     public PatientRegisterGUI(LoginService loginService, JFrame loginWindow) {
         this.loginService = loginService;
         this.loginWindow = loginWindow;
-        setContentPane(new FormUtil.GradientPanel());
         initComponents();
         setLocationRelativeTo(loginWindow);
         setResizable(false);

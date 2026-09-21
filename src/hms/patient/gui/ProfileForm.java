@@ -21,7 +21,6 @@ public class ProfileForm extends javax.swing.JFrame {
     public ProfileForm(Patient patient, LoginService loginService) {
         this.currentPatient = patient;
         this.loginService = loginService;
-        setContentPane(new FormUtil.GradientPanel());
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);

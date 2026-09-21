@@ -18,7 +18,6 @@ public class BillingForm extends javax.swing.JFrame {
     private final DefaultTableModel model = FormUtil.readOnlyModel("Bill ID", "Appointment", "Amount (RM)", "Paid on");
 
     public BillingForm(Patient patient, AppointmentService appointmentService, BillingService billingService) {
-        setContentPane(new FormUtil.GradientPanel());
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);

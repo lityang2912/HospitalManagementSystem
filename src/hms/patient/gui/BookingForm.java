@@ -29,7 +29,6 @@ public class BookingForm extends javax.swing.JFrame {
         this.currentPatient = patient;
         this.appointmentService = appointmentService;
         this.billingService = billingService;
-        setContentPane(new FormUtil.GradientPanel());
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);
