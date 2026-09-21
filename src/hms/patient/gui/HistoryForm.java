@@ -20,6 +20,7 @@ public class HistoryForm extends javax.swing.JFrame {
             "ID", "Doctor", "Date", "Time", "Status", "Prescription");
 
     public HistoryForm(Patient patient, AppointmentService appointmentService) {
+        setContentPane(new FormUtil.GradientPanel());
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);

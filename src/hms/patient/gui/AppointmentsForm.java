@@ -25,6 +25,7 @@ public class AppointmentsForm extends javax.swing.JFrame {
     public AppointmentsForm(Patient patient, AppointmentService appointmentService) {
         this.currentPatient = patient;
         this.appointmentService = appointmentService;
+        setContentPane(new FormUtil.GradientPanel());
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);

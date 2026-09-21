@@ -40,13 +40,14 @@ public class PatientDashboard extends javax.swing.JFrame {
         this.currentPatient = patient;
         this.loginService = loginService;
 
+        setContentPane(new FormUtil.GradientPanel());
         initComponents();
 
         setTitle("Patient Dashboard - " + patient.getName());
         setSize(760, 520);
         setLocationRelativeTo(null);
         welcomeLabel.setFont(welcomeLabel.getFont().deriveFont(java.awt.Font.BOLD, 22f));
-        welcomeLabel.setForeground(FormUtil.TITLE_TEXT);
+        welcomeLabel.setForeground(java.awt.Color.WHITE);
         FormUtil.applyTheme(this);
         refreshWelcome();
 

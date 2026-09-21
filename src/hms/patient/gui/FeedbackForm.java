@@ -28,6 +28,7 @@ public class FeedbackForm extends javax.swing.JFrame {
         this.currentPatient = patient;
         this.appointmentService = appointmentService;
         this.feedbackService = feedbackService;
+        setContentPane(new FormUtil.GradientPanel());
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);

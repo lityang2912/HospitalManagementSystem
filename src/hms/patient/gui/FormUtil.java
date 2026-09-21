@@ -6,6 +6,10 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Font;
+import java.awt.GradientPaint;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.GridLayout;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -52,10 +56,51 @@ public final class FormUtil {
         label.setForeground(TITLE_TEXT);
     }
 
-    /** Colours the frame background and every button inside it. */
+    /**
+     * Content pane that paints a top-to-bottom teal gradient. A form installs
+     * it with setContentPane(new FormUtil.GradientPanel()) BEFORE
+     * initComponents(), so the designer's layout is built on top of it.
+     */
+    public static class GradientPanel extends JPanel {
+        private static final Color TOP = new Color(20, 70, 110);
+        private static final Color BOTTOM = new Color(38, 120, 160);
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            Graphics2D g2 = (Graphics2D) g;
+            g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+            g2.setPaint(new GradientPaint(0, 0, TOP, 0, getHeight(), BOTTOM));
+            g2.fillRect(0, 0, getWidth(), getHeight());
+        }
+    }
+
+    /**
+     * Styles every button in the frame. On a GradientPanel the labels are
+     * made white (and bold) so they stay readable on the dark background.
+     */
     public static void applyTheme(JFrame frame) {
-        frame.getContentPane().setBackground(BACKGROUND);
-        styleButtons(frame.getContentPane());
+        Container content = frame.getContentPane();
+        if (content instanceof GradientPanel) {
+            whitenLabels(content);
+        } else {
+            content.setBackground(BACKGROUND);
+        }
+        styleButtons(content);
+    }
+
+    private static void whitenLabels(Container container) {
+        for (Component c : container.getComponents()) {
+            if (c instanceof JLabel) {
+                c.setForeground(Color.WHITE);
+                c.setFont(c.getFont().deriveFont(Font.BOLD));
+            } else if (c instanceof javax.swing.JScrollPane || c instanceof javax.swing.JTable
+                    || c instanceof javax.swing.text.JTextComponent) {
+                continue;                                   // white boxes keep their own colours
+            } else if (c instanceof Container) {
+                whitenLabels((Container) c);
+            }
+        }
     }
 
     private static void styleButtons(Container container) {
