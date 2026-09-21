@@ -1,0 +1,4 @@
+D001,Cardiology,Heart and cardiovascular care
+D002,Pediatrics,Medical care for children
+D003,Dermatology,Skin related medical care
+D004,Neurology,Treatment of nervous system disorders
