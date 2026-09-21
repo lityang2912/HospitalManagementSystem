@@ -2,8 +2,14 @@ package hms;
 
 import hms.patient.gui.PatientDashboard;
 import hms.patient.gui.PatientRegisterGUI;
+import java.awt.Color;
+import java.awt.GradientPaint;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 
 
 /**
@@ -13,17 +19,27 @@ import javax.swing.JOptionPane;
  *
  * @author Yousef
  */
-public class LoginGUI extends javax.swing.JFrame {
+public class Patient_LoginGUI extends javax.swing.JFrame {
 
 
     private final LoginService loginService = new LoginService();
 
-    public LoginGUI() {
+    public Patient_LoginGUI() {
+        // Swap in a panel that paints a gradient BEFORE the designer's layout
+        // is applied, so initComponents() lays the form out on top of it.
+        setContentPane(new GradientPanel());
         initComponents();
         setLocationRelativeTo(null);
         setResizable(false);
         hms.patient.gui.FormUtil.styleTitle(titleLabel);
         hms.patient.gui.FormUtil.applyTheme(this);
+
+        // White text reads better on the coloured background
+        titleLabel.setForeground(Color.WHITE);
+        usernameLabel.setForeground(Color.WHITE);
+        passwordLabel.setForeground(Color.WHITE);
+        usernameLabel.setFont(usernameLabel.getFont().deriveFont(java.awt.Font.BOLD));
+        passwordLabel.setFont(passwordLabel.getFont().deriveFont(java.awt.Font.BOLD));
         getRootPane().setDefaultButton(loginButton);   // Enter = Login
 
         loginButton.addActionListener(e -> login());
@@ -69,8 +85,27 @@ public class LoginGUI extends javax.swing.JFrame {
         dispose();
     }
 
+    /**
+     * Content pane with a top-to-bottom gradient (deep teal to light).
+     * Overriding paintComponent is how Swing lets a component draw its own
+     * background; everything added on top is painted afterwards.
+     */
+    private static class GradientPanel extends JPanel {
+        private static final Color TOP = new Color(20, 70, 110);
+        private static final Color BOTTOM = new Color(38, 120, 160);
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            Graphics2D g2 = (Graphics2D) g;
+            g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+            g2.setPaint(new GradientPaint(0, 0, TOP, 0, getHeight(), BOTTOM));
+            g2.fillRect(0, 0, getWidth(), getHeight());
+        }
+    }
+
     public static void main(String[] args) {
-        javax.swing.SwingUtilities.invokeLater(() -> new LoginGUI().setVisible(true));
+        javax.swing.SwingUtilities.invokeLater(() -> new Patient_LoginGUI().setVisible(true));
     }
 
 
