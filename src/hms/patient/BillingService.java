@@ -33,6 +33,15 @@ public class BillingService {
         this.bills = fileHandler.loadAll();
     }
 
+    /**
+     * Re-reads the file. Call this before showing data that another part of
+     * the system (e.g. the doctor module) may have changed since start-up.
+     */
+    public void reload() {
+        bills.clear();
+        bills.addAll(fileHandler.loadAll());
+    }
+
     /** Charges the flat rate for a newly booked appointment and saves the bill. */
     public Billing payForAppointment(Appointment appointment) {
         if (findByAppointment(appointment.getAppointmentId()) != null) {

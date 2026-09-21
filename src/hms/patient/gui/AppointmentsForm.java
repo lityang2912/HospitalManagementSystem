@@ -18,19 +18,23 @@ public class AppointmentsForm extends javax.swing.JFrame {
 
 
     private final Patient currentPatient;
-    private final AppointmentService appointmentService = new AppointmentService();
+    private final AppointmentService appointmentService;
     private final Map<String, String> doctors = DoctorDirectory.loadDoctors();
     private final DefaultTableModel model = FormUtil.readOnlyModel("ID", "Doctor", "Date", "Time", "Status");
 
-    public AppointmentsForm(Patient patient) {
+    public AppointmentsForm(Patient patient, AppointmentService appointmentService) {
         this.currentPatient = patient;
+        this.appointmentService = appointmentService;
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);
         FormUtil.applyTheme(this);
         appointmentsTable.setModel(model);
 
-        refreshButton.addActionListener(e -> refresh());
+        refreshButton.addActionListener(e -> {
+            appointmentService.reload();     // pick up changes made by other modules
+            refresh();
+        });
         rescheduleButton.addActionListener(e -> reschedule());
         cancelButton.addActionListener(e -> cancel());
         backButton.addActionListener(e -> dispose());
@@ -53,22 +57,21 @@ public class AppointmentsForm extends javax.swing.JFrame {
     private void reschedule() {
         String id = selectedId();
         if (id == null) {
-            FormUtil.error(this, "Select an appointment first.");
+            FormUtil.warn(this, "Nothing selected", "Click an appointment in the table first, then Reschedule.");
             return;
         }
         Appointment appt = appointmentService.findById(id);
         if (!appt.canBeModified()) {
-            FormUtil.error(this, "This appointment can no longer be changed (must be BOOKED and more than "
-                    + Appointment.MODIFY_NOTICE_HOURS + " hours away).");
+            FormUtil.error(this, "Cannot reschedule", explainNotModifiable(appt));
             return;
         }
         FormUtil.askDateAndSlot(this, appointmentService, appt.getDoctorId(), appt.getDate(), (newDate, newTime) -> {
             try {
                 appointmentService.reschedule(id, newDate, newTime);
-                FormUtil.info(this, "Rescheduled to " + newDate + " " + newTime);
+                FormUtil.info(this, "Appointment " + id + " moved to " + newDate + " at " + newTime + ".");
                 refresh();
             } catch (IllegalArgumentException ex) {
-                FormUtil.error(this, ex.getMessage());
+                FormUtil.error(this, "Cannot reschedule", ex.getMessage());
             }
         });
     }
@@ -76,21 +79,41 @@ public class AppointmentsForm extends javax.swing.JFrame {
     private void cancel() {
         String id = selectedId();
         if (id == null) {
-            FormUtil.error(this, "Select an appointment first.");
+            FormUtil.warn(this, "Nothing selected", "Click an appointment in the table first, then Cancel.");
             return;
         }
-        int confirm = JOptionPane.showConfirmDialog(this, "Cancel appointment " + id + "?",
+        Appointment appt = appointmentService.findById(id);
+        if (!appt.canBeModified()) {
+            FormUtil.error(this, "Cannot cancel", explainNotModifiable(appt));
+            return;
+        }
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Cancel appointment " + id + " on " + appt.getDate() + " at " + appt.getTime() + "?\n"
+                + "The consultation fee is not refunded.",
                 "Confirm", JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) {
             return;
         }
         try {
             appointmentService.cancel(id);
-            FormUtil.info(this, "Appointment " + id + " cancelled.");
+            FormUtil.info(this, "Appointment " + id + " has been cancelled.");
             refresh();
         } catch (IllegalArgumentException ex) {
-            FormUtil.error(this, ex.getMessage());
+            FormUtil.error(this, "Cannot cancel", ex.getMessage());
         }
+    }
+
+    /** Turns the 24-hour / status rule into a sentence the patient understands. */
+    private String explainNotModifiable(Appointment a) {
+        if (a.getStatus().equals(Appointment.CANCELLED)) {
+            return "Appointment " + a.getAppointmentId() + " is already cancelled.";
+        }
+        if (a.getStatus().equals(Appointment.COMPLETED)) {
+            return "Appointment " + a.getAppointmentId() + " has already taken place.";
+        }
+        return "Appointment " + a.getAppointmentId() + " is on " + a.getDate() + " at " + a.getTime()
+                + ".\nChanges must be made more than " + Appointment.MODIFY_NOTICE_HOURS
+                + " hours in advance.";
     }
 
 

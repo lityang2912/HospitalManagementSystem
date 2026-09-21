@@ -36,7 +36,9 @@
                   <Group type="102" attributes="0">
                       <Component id="dateLabel" min="-2" pref="130" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
-                      <Component id="dateSpinner" min="-1" pref="200" max="32767" attributes="0"/>
+                      <Component id="dateField" min="-1" pref="200" max="32767" attributes="0"/>
+                      <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                      <Component id="calendarButton" min="-2" pref="110" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" attributes="0">
                       <Component id="spacerLabel" min="-2" pref="130" max="-2" attributes="0"/>
@@ -71,7 +73,8 @@
               <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="dateLabel" alignment="0" min="-2" pref="30" max="-2" attributes="0"/>
-                  <Component id="dateSpinner" alignment="0" min="-2" pref="30" max="-2" attributes="0"/>
+                  <Component id="dateField" alignment="0" min="-2" pref="30" max="-2" attributes="0"/>
+                  <Component id="calendarButton" alignment="0" min="-2" pref="30" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
@@ -115,7 +118,12 @@
         <Property name="text" type="java.lang.String" value="Date:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JSpinner" name="dateSpinner">
+    <Component class="javax.swing.JTextField" name="dateField">
+    </Component>
+    <Component class="javax.swing.JButton" name="calendarButton">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Pick date"/>
+      </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="spacerLabel">
       <Properties>

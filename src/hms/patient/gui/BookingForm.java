@@ -19,12 +19,16 @@ public class BookingForm extends javax.swing.JFrame {
 
 
     private final Patient currentPatient;
-    private final AppointmentService appointmentService = new AppointmentService();
-    private final BillingService billingService = new BillingService();
+    private final AppointmentService appointmentService;
+    private final BillingService billingService;
     private final Map<String, String> doctors = DoctorDirectory.loadDoctors();
+    private java.time.LocalDate chosenDate = java.time.LocalDate.now().plusDays(1);
 
-    public BookingForm(Patient patient) {
+    /** Services are shared with the dashboard and the other forms, so every screen sees the same data. */
+    public BookingForm(Patient patient, AppointmentService appointmentService, BillingService billingService) {
         this.currentPatient = patient;
+        this.appointmentService = appointmentService;
+        this.billingService = billingService;
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);
@@ -33,7 +37,17 @@ public class BookingForm extends javax.swing.JFrame {
         for (Map.Entry<String, String> d : doctors.entrySet()) {
             doctorBox.addItem(d.getKey() + " - " + d.getValue());
         }
-        FormUtil.makeDateSpinner(dateSpinner, java.time.LocalDate.now().plusDays(1));
+        dateField.setEditable(false);
+        dateField.setText(chosenDate.toString());
+        calendarButton.addActionListener(e -> {
+            java.time.LocalDate d = DatePickerDialog.pick(this, chosenDate, java.time.LocalDate.now());
+            if (d != null) {
+                chosenDate = d;
+                dateField.setText(d.toString());
+                slotBox.removeAllItems();          // old slots belong to the old date
+                bookButton.setEnabled(false);
+            }
+        });
         bookButton.setText("Book & Pay RM " + String.format("%.2f", BillingService.CONSULTATION_RATE));
         bookButton.setEnabled(false);
 
@@ -50,17 +64,19 @@ public class BookingForm extends javax.swing.JFrame {
     private void showSlots() {
         String doctorId = selectedDoctorId();
         if (doctorId == null) {
-            FormUtil.error(this, "No doctors found. Ask an administrator to register doctors first.");
+            FormUtil.error(this, "No doctors available",
+                    "There are no doctors registered yet. Ask an administrator to add doctors first.");
             return;
         }
         slotBox.removeAllItems();
-        List<LocalTime> slots = appointmentService.getAvailableSlots(doctorId, FormUtil.toLocalDate(dateSpinner));
+        List<LocalTime> slots = appointmentService.getAvailableSlots(doctorId, chosenDate);
         for (LocalTime t : slots) {
             slotBox.addItem(t);
         }
         bookButton.setEnabled(!slots.isEmpty());
         if (slots.isEmpty()) {
-            FormUtil.info(this, "No free slots with this doctor on that date.");
+            FormUtil.warn(this, "No free slots",
+                    doctors.get(doctorId) + " has no free slots on " + chosenDate + ".\nPlease choose another date.");
         }
     }
 
@@ -68,11 +84,12 @@ public class BookingForm extends javax.swing.JFrame {
         String doctorId = selectedDoctorId();
         Object slot = slotBox.getSelectedItem();
         if (doctorId == null || slot == null) {
-            FormUtil.error(this, "Please choose a doctor, date and slot first.");
+            FormUtil.warn(this, "Incomplete booking",
+                    "Choose a doctor and a date, click \"Show available slots\", then pick a slot.");
             return;
         }
         int confirm = JOptionPane.showConfirmDialog(this,
-                "Book " + doctors.get(doctorId) + " on " + FormUtil.toLocalDate(dateSpinner) + " at " + slot
+                "Book " + doctors.get(doctorId) + " on " + chosenDate + " at " + slot
                 + "\nand pay RM " + String.format("%.2f", BillingService.CONSULTATION_RATE) + " now?",
                 "Confirm booking", JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) {
@@ -80,12 +97,12 @@ public class BookingForm extends javax.swing.JFrame {
         }
         try {
             Appointment appt = appointmentService.book(
-                    currentPatient.getUserId(), doctorId, FormUtil.toLocalDate(dateSpinner), (LocalTime) slot);
+                    currentPatient.getUserId(), doctorId, chosenDate, (LocalTime) slot);
             Billing bill = billingService.payForAppointment(appt);
             FormUtil.info(this, "Booked!\n\n" + appt + "\n" + bill);
             dispose();
         } catch (IllegalArgumentException ex) {
-            FormUtil.error(this, ex.getMessage());
+            FormUtil.error(this, "Booking failed", ex.getMessage());
         }
     }
 
@@ -103,7 +120,8 @@ public class BookingForm extends javax.swing.JFrame {
         doctorLabel = new javax.swing.JLabel();
         doctorBox = new javax.swing.JComboBox<>();
         dateLabel = new javax.swing.JLabel();
-        dateSpinner = new javax.swing.JSpinner();
+        dateField = new javax.swing.JTextField();
+        calendarButton = new javax.swing.JButton();
         spacerLabel = new javax.swing.JLabel();
         checkSlotsButton = new javax.swing.JButton();
         slotLabel = new javax.swing.JLabel();
@@ -120,6 +138,8 @@ public class BookingForm extends javax.swing.JFrame {
         doctorLabel.setText("Doctor:");
 
         dateLabel.setText("Date:");
+
+        calendarButton.setText("Pick date");
 
         spacerLabel.setText("");
 
@@ -146,7 +166,9 @@ public class BookingForm extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(dateLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(12, 12, 12)
-                        .addComponent(dateSpinner, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE))
+                        .addComponent(dateField, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
+                        .addGap(12, 12, 12)
+                        .addComponent(calendarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(spacerLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(12, 12, 12)
@@ -173,7 +195,8 @@ public class BookingForm extends javax.swing.JFrame {
                 .addGap(12, 12, 12)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(dateLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(dateSpinner, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(dateField, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(calendarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(12, 12, 12)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(spacerLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -197,7 +220,8 @@ public class BookingForm extends javax.swing.JFrame {
     private javax.swing.JButton bookButton;
     private javax.swing.JButton checkSlotsButton;
     private javax.swing.JLabel dateLabel;
-    private javax.swing.JSpinner dateSpinner;
+    private javax.swing.JButton calendarButton;
+    private javax.swing.JTextField dateField;
     private javax.swing.JComboBox<String> doctorBox;
     private javax.swing.JLabel doctorLabel;
     private javax.swing.JComboBox<java.time.LocalTime> slotBox;

@@ -32,6 +32,15 @@ public class FeedbackService {
         this.feedbackList = fileHandler.loadAll();
     }
 
+    /**
+     * Re-reads the file. Call this before showing data that another part of
+     * the system (e.g. the doctor module) may have changed since start-up.
+     */
+    public void reload() {
+        feedbackList.clear();
+        feedbackList.addAll(fileHandler.loadAll());
+    }
+
     /** True if the patient is allowed to rate this appointment right now. */
     public boolean canGiveFeedback(Appointment appointment) {
         if (appointment.getStatus().equals(Appointment.CANCELLED)) {

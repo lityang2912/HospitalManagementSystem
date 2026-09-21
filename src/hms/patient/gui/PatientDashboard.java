@@ -6,7 +6,7 @@ package hms.patient.gui;
 
 import hms.patient.*;
 
-import hms.LoginGUI;
+import hms.Patient_LoginGUI;
 import hms.LoginService;
 import hms.Patient;
 
@@ -21,6 +21,13 @@ public class PatientDashboard extends javax.swing.JFrame {
 
     private final Patient currentPatient;
     private final LoginService loginService;
+
+    // One instance of each service for the whole session, shared by every
+    // form, so a booking made in BookingForm is immediately visible in
+    // AppointmentsForm without re-reading the file.
+    private final AppointmentService appointmentService = new AppointmentService();
+    private final BillingService billingService = new BillingService();
+    private final FeedbackService feedbackService = new FeedbackService();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PatientDashboard.class.getName());
 
@@ -45,15 +52,15 @@ public class PatientDashboard extends javax.swing.JFrame {
 
         // Handlers are added here, outside initComponents(), so the GUI
         // Builder can keep regenerating the layout without touching them.
-        bookButton.addActionListener(e -> open(new BookingForm(currentPatient)));
-        appointmentsButton.addActionListener(e -> open(new AppointmentsForm(currentPatient)));
-        historyButton.addActionListener(e -> open(new HistoryForm(currentPatient)));
-        billingButton.addActionListener(e -> open(new BillingForm(currentPatient)));
-        feedbackButton.addActionListener(e -> open(new FeedbackForm(currentPatient)));
+        bookButton.addActionListener(e -> open(new BookingForm(currentPatient, appointmentService, billingService)));
+        appointmentsButton.addActionListener(e -> open(new AppointmentsForm(currentPatient, appointmentService)));
+        historyButton.addActionListener(e -> open(new HistoryForm(currentPatient, appointmentService)));
+        billingButton.addActionListener(e -> open(new BillingForm(currentPatient, appointmentService, billingService)));
+        feedbackButton.addActionListener(e -> open(new FeedbackForm(currentPatient, appointmentService, feedbackService)));
         profileButton.addActionListener(e -> open(new ProfileForm(currentPatient, loginService)));
         logoutButton.addActionListener(e -> {
             dispose();
-            new LoginGUI().setVisible(true);
+            new Patient_LoginGUI().setVisible(true);
         });
     }
 
@@ -71,7 +78,7 @@ public class PatientDashboard extends javax.swing.JFrame {
     /** Welcome line with a live count of upcoming appointments. */
     private void refreshWelcome() {
         int upcoming = 0;
-        for (Appointment a : new AppointmentService().getAppointmentsForPatient(currentPatient.getUserId())) {
+        for (Appointment a : appointmentService.getAppointmentsForPatient(currentPatient.getUserId())) {
             if (a.getStatus().equals(Appointment.BOOKED) && !a.hasOccurred()) {
                 upcoming++;
             }

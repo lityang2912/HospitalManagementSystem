@@ -17,7 +17,7 @@ public class BillingForm extends javax.swing.JFrame {
 
     private final DefaultTableModel model = FormUtil.readOnlyModel("Bill ID", "Appointment", "Amount (RM)", "Paid on");
 
-    public BillingForm(Patient patient) {
+    public BillingForm(Patient patient, AppointmentService appointmentService, BillingService billingService) {
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);
@@ -25,8 +25,8 @@ public class BillingForm extends javax.swing.JFrame {
         billingTable.setModel(model);
         backButton.addActionListener(e -> dispose());
 
-        java.util.List<Appointment> mine = new AppointmentService().getAppointmentsForPatient(patient.getUserId());
-        for (Billing b : new BillingService().getBillsForAppointments(mine)) {
+        java.util.List<Appointment> mine = appointmentService.getAppointmentsForPatient(patient.getUserId());
+        for (Billing b : billingService.getBillsForAppointments(mine)) {
             model.addRow(new Object[]{b.getBillingId(), b.getAppointmentId(),
                 String.format("%.2f", b.getAmount()), b.getPaymentDate()});
         }

@@ -43,7 +43,7 @@ public class ProfileForm extends javax.swing.JFrame {
             FormUtil.info(this, "Profile saved.");
             dispose();
         } catch (IllegalArgumentException ex) {
-            FormUtil.error(this, ex.getMessage());
+            FormUtil.error(this, "Profile not saved", ex.getMessage());
         }
     }
 

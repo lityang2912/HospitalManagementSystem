@@ -19,7 +19,7 @@ public class HistoryForm extends javax.swing.JFrame {
     private final DefaultTableModel model = FormUtil.readOnlyModel(
             "ID", "Doctor", "Date", "Time", "Status", "Prescription");
 
-    public HistoryForm(Patient patient) {
+    public HistoryForm(Patient patient, AppointmentService appointmentService) {
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);
@@ -28,7 +28,7 @@ public class HistoryForm extends javax.swing.JFrame {
         backButton.addActionListener(e -> dispose());
 
         Map<String, String> doctors = DoctorDirectory.loadDoctors();
-        for (Appointment a : new AppointmentService().getAppointmentsForPatient(patient.getUserId())) {
+        for (Appointment a : appointmentService.getAppointmentsForPatient(patient.getUserId())) {
             boolean happened = a.getStatus().equals(Appointment.COMPLETED)
                     || (a.getStatus().equals(Appointment.BOOKED) && a.hasOccurred());
             if (happened) {

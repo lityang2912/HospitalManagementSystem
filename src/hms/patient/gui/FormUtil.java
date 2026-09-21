@@ -82,7 +82,17 @@ public final class FormUtil {
     }
 
     static void error(Component parent, String message) {
-        JOptionPane.showMessageDialog(parent, message, "HMS", JOptionPane.ERROR_MESSAGE);
+        error(parent, "Error", message);
+    }
+
+    /** Error dialog with a title that says WHAT failed, e.g. "Booking failed". */
+    static void error(Component parent, String title, String message) {
+        JOptionPane.showMessageDialog(parent, message, title, JOptionPane.ERROR_MESSAGE);
+    }
+
+    /** Warning dialog for "you need to do something first" situations. */
+    static void warn(Component parent, String title, String message) {
+        JOptionPane.showMessageDialog(parent, message, title, JOptionPane.WARNING_MESSAGE);
     }
 
     /** Table model whose cells cannot be edited by the user. */
@@ -115,22 +125,29 @@ public final class FormUtil {
     /** Dialog: pick a date, check the doctor's free slots, choose one. */
     static void askDateAndSlot(Component parent, AppointmentService service, String doctorId,
                                LocalDate startDate, DateTimeChosen onChosen) {
-        JSpinner dateSpinner = new JSpinner();
-        makeDateSpinner(dateSpinner, startDate);
+        final LocalDate[] chosenDate = {startDate};
+        JButton dateButton = new JButton(startDate.toString());
         JComboBox<LocalTime> slotBox = new JComboBox<>();
-        JButton checkButton = new JButton("Show available slots");
-        checkButton.addActionListener(e -> {
+
+        Runnable loadSlots = () -> {
             slotBox.removeAllItems();
-            for (LocalTime t : service.getAvailableSlots(doctorId, toLocalDate(dateSpinner))) {
+            for (LocalTime t : service.getAvailableSlots(doctorId, chosenDate[0])) {
                 slotBox.addItem(t);
             }
+        };
+        dateButton.addActionListener(e -> {
+            LocalDate d = DatePickerDialog.pick(parent, chosenDate[0], LocalDate.now());
+            if (d != null) {
+                chosenDate[0] = d;
+                dateButton.setText(d.toString());
+                loadSlots.run();
+            }
         });
+        loadSlots.run();
 
-        JPanel form = new JPanel(new GridLayout(3, 2, 10, 10));
-        form.add(new JLabel("New date:"));
-        form.add(dateSpinner);
-        form.add(new JLabel(""));
-        form.add(checkButton);
+        JPanel form = new JPanel(new GridLayout(2, 2, 10, 10));
+        form.add(new JLabel("New date (click to change):"));
+        form.add(dateButton);
         form.add(new JLabel("New slot:"));
         form.add(slotBox);
 
@@ -139,10 +156,10 @@ public final class FormUtil {
         if (result == JOptionPane.OK_OPTION) {
             LocalTime slot = (LocalTime) slotBox.getSelectedItem();
             if (slot == null) {
-                error(parent, "Click \"Show available slots\" and choose one.");
+                warn(parent, "No slot chosen", "No free slots on " + chosenDate[0] + ". Pick another date.");
                 return;
             }
-            onChosen.accept(toLocalDate(dateSpinner), slot);
+            onChosen.accept(chosenDate[0], slot);
         }
     }
 }

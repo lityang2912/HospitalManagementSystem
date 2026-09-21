@@ -41,7 +41,7 @@ public class PatientRegisterGUI extends javax.swing.JFrame {
         String password = new String(passwordField.getPassword());
         String confirm = new String(confirmField.getPassword());
         if (!password.equals(confirm)) {
-            FormUtil.error(this, "Passwords do not match.");
+            FormUtil.error(this, "Registration failed", "The two passwords do not match. Please type them again.");
             confirmField.setText("");
             return;
         }
@@ -53,7 +53,7 @@ public class PatientRegisterGUI extends javax.swing.JFrame {
             loginWindow.dispose();
             dispose();
         } catch (IllegalArgumentException ex) {
-            FormUtil.error(this, ex.getMessage());
+            FormUtil.error(this, "Registration failed", ex.getMessage());
         }
     }
 

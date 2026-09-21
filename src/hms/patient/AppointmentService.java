@@ -47,6 +47,15 @@ public class AppointmentService {
         this.appointments = fileHandler.loadAll();
     }
 
+    /**
+     * Re-reads the file. Call this before showing data that another part of
+     * the system (e.g. the doctor module) may have changed since start-up.
+     */
+    public void reload() {
+        appointments.clear();
+        appointments.addAll(fileHandler.loadAll());
+    }
+
     // ---------- Browsing ----------
 
     /** Every slot of the day, whether taken or not. */

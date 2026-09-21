@@ -19,13 +19,15 @@ public class FeedbackForm extends javax.swing.JFrame {
 
 
     private final Patient currentPatient;
-    private final AppointmentService appointmentService = new AppointmentService();
-    private final FeedbackService feedbackService = new FeedbackService();
+    private final AppointmentService appointmentService;
+    private final FeedbackService feedbackService;
     private final Map<String, String> doctors = DoctorDirectory.loadDoctors();
     private final DefaultTableModel model = FormUtil.readOnlyModel("ID", "Appointment", "Rating", "Comment", "Date");
 
-    public FeedbackForm(Patient patient) {
+    public FeedbackForm(Patient patient, AppointmentService appointmentService, FeedbackService feedbackService) {
         this.currentPatient = patient;
+        this.appointmentService = appointmentService;
+        this.feedbackService = feedbackService;
         initComponents();
         setLocationRelativeTo(null);
         FormUtil.styleTitle(titleLabel);
@@ -58,7 +60,8 @@ public class FeedbackForm extends javax.swing.JFrame {
     private void submit() {
         Object selected = appointmentBox.getSelectedItem();
         if (selected == null) {
-            FormUtil.error(this, "You have no consultations waiting for feedback.");
+            FormUtil.warn(this, "Nothing to rate",
+                    "You can rate a consultation after it has taken place.\nNo past consultations are waiting for feedback.");
             return;
         }
         String apptId = selected.toString().split(" ")[0];
@@ -69,7 +72,7 @@ public class FeedbackForm extends javax.swing.JFrame {
             commentArea.setText("");
             refresh();
         } catch (IllegalArgumentException ex) {
-            FormUtil.error(this, ex.getMessage());
+            FormUtil.error(this, "Feedback not saved", ex.getMessage());
         }
     }
 
