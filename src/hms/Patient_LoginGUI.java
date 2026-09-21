@@ -61,6 +61,8 @@ public class Patient_LoginGUI extends javax.swing.JFrame {
             dashboard = new PatientDashboard((Patient) u, loginService);
         } else if (u instanceof manager) {
             dashboard = new ManagerGUI((manager) u);
+        } else if (u instanceof doctor) {
+            dashboard = new DoctorGUI((doctor) u);
         } else {
             JOptionPane.showMessageDialog(this,
                     "Logged in as " + u.getName() + " (" + u.getRole() + ").\n"

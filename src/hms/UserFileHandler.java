@@ -51,8 +51,10 @@ public class UserFileHandler extends FileHandler<user> {
                 return new Patient(userId, username, password, name);
             case ROLE_MANAGER:
                 return new manager(userId, username, password, name);
+            case ROLE_DOCTOR:
+                return new doctor(userId, username, password, name);
             default:
-                // admin / doctor classes have no constructor yet (Members 1 & 3)
+                // admin has no constructor yet (Member 1)
                 return new user(userId, username, password, name, role);
         }
     }

@@ -8,8 +8,13 @@ public class doctor extends user {
 
     private String specialization;
 
+    /** Matches the 5 columns of users.txt; specialization can be set later. */
+    public doctor(String userId, String username, String password, String name) {
+        this(userId, username, password, name, "");
+    }
+
     public doctor(String userId, String username, String password, String name, String specialization) {
-        super(userId, username, password, name, "DOCTOR");
+        super(userId, username, password, name, UserFileHandler.ROLE_DOCTOR);
         this.specialization = specialization;
     }
 
