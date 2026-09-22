@@ -39,15 +39,36 @@ public class ManagerGUI extends JFrame {
 
         JButton departmentButton = new JButton("Manage Departments");
         departmentButton.setBounds(150, 130, 200, 40);
+        
+        departmentButton.addActionListener(e -> {
+            DepartmentGUI departmentGUI = new DepartmentGUI();
+            departmentGUI.setVisible(true);
+        });
 
         JButton shiftButton = new JButton("Manage Doctor Shifts");
         shiftButton.setBounds(150, 180, 200, 40);
 
+        shiftButton.addActionListener(e -> {
+            DoctorShiftGUI doctorShiftGUI = new DoctorShiftGUI();
+            doctorShiftGUI.setVisible(true);
+        });
+        
         JButton reportButton = new JButton("View Hospital Reports");
         reportButton.setBounds(150, 230, 200, 40);
+        
+        reportButton.addActionListener(e -> {
+            HospitalReportGUI reportGUI =
+                    new HospitalReportGUI();
+
+            reportGUI.setVisible(true);
+        });
 
         JButton logoutButton = new JButton("Logout");
         logoutButton.setBounds(150, 280, 200, 40);
+        
+        logoutButton.addActionListener(e -> {
+            dispose();
+        });
 
         panel.add(titleLabel);
         panel.add(profileButton);
