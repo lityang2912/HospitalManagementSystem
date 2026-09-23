@@ -27,21 +27,57 @@ public class DoctorGUI extends JFrame {
                 SwingConstants.CENTER
         );
 
+        // Edit Profile
         JButton editProfileButton = new JButton("Edit Profile");
         editProfileButton.addActionListener(e -> {
-        EditDoctorProfileGUI window = new EditDoctorProfileGUI(currentDoctor);
+            EditDoctorProfileGUI window =
+                    new EditDoctorProfileGUI(currentDoctor);
+            window.setVisible(true);
+        });
+
+        // Patient Vital Signs
+        JButton vitalSignsButton =
+                new JButton("Patient Vital Signs");
+        
+        vitalSignsButton.addActionListener(e -> {
+        VitalSignsGUI window =
+            new VitalSignsGUI(currentDoctor);
         window.setVisible(true);
         });
-        JButton vitalSignsButton = new JButton("Patient Vital Signs");
-        JButton consultationButton = new JButton("Consultation Notes");
+
+        // Consultation Notes
+        JButton consultationButton =
+                new JButton("Consultation Notes");
+
         consultationButton.addActionListener(e -> {
-        ConsultationNotesGUI window =
-            new ConsultationNotesGUI(currentDoctor);
+            ConsultationNotesGUI window =
+                    new ConsultationNotesGUI(currentDoctor);
+            window.setVisible(true);
+        });
+
+        // Medication Prescription
+        JButton prescriptionButton =
+                new JButton("Medication Prescription");
+
+        prescriptionButton.addActionListener(e -> {
+            PrescriptionGUI window =
+                    new PrescriptionGUI(currentDoctor);
+            window.setVisible(true);
+        });
+
+        // Lab / X-Ray Request
+        JButton requestButton =
+                new JButton("Lab / X-Ray Request");
+        
+        requestButton.addActionListener(e -> {
+        LabRequestGUI window =
+            new LabRequestGUI(currentDoctor);
         window.setVisible(true);
-         });
-        JButton prescriptionButton = new JButton("Medication Prescription");
-        JButton requestButton = new JButton("Lab / X-Ray Request");
-        JButton logoutButton = new JButton("Logout");
+        });
+
+        // Logout
+        JButton logoutButton =
+                new JButton("Logout");
 
         logoutButton.addActionListener(e -> dispose());
 
@@ -69,4 +105,4 @@ public class DoctorGUI extends JFrame {
         DoctorGUI window = new DoctorGUI(currentDoctor);
         window.setVisible(true);
     }
-}
+} 
