@@ -146,27 +146,20 @@ public class CreateUserGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_RolesTfActionPerformed
 
     private void CreateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateBtnActionPerformed
-        // 1. Get the selected item directly from your JComboBox (e.g., comboRole or cmbRoles)
-    Object selectedRole = RolesTf.getSelectedItem(); 
-
-    // 2. Read values from text fields
-    String name = NameTf.getText().trim();
-    String password = new String(PasswordTf.getPassword()).trim();
-    
-    // Auto-generate username from name (or read from txtUsername if you have one)
-    String username = name.toLowerCase().replaceAll("\\s+", ""); 
-
     UserController controller = new UserController();
     try {
-        // Pass JComboBox selected item straight to controller
+        // Pass GUI inputs straight to controller
         controller.createUser(
-        RolesTf.getSelectedItem(), // Selected Role from JComboBox / JTextField
-        NameTf.getText(),           // Name input
-        PasswordTf.getText()        // Password input
+            RolesTf.getSelectedItem(), // Selected Role from JComboBox
+            NameTf.getText(),           // Name input
+            new String(PasswordTf.getPassword()) // Password input (if JPasswordField) or PasswordTf.getText()
         );
 
         javax.swing.JOptionPane.showMessageDialog(this, "User registered successfully!");
-        this.dispose(); // Close form window
+        
+        // Open ManageUserGUI and close current creation window
+        new ManageUserGUI().setVisible(true);
+        this.dispose(); 
     } catch (IllegalArgumentException ex) {
         javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "Input Error", javax.swing.JOptionPane.ERROR_MESSAGE);
     }

@@ -134,7 +134,7 @@ public class AssetManagement extends javax.swing.JFrame {
         StatusDd.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pending", "Completed", " " }));
         StatusDd.addActionListener(this::StatusDdActionPerformed);
 
-        BackBtn.setText("jButton1");
+        BackBtn.setText("Back");
         BackBtn.addActionListener(this::BackBtnActionPerformed);
 
         SaveBtn.setText("Save");

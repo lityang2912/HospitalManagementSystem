@@ -5,3 +5,5 @@ P001,patient1,sarah5528,Sarah,PATIENT
 P002,Yousef,A123456,Yousef Basem,PATIENT
 P003,Na,0000,Nasr,PATIENT
 P004,Am,A13345,Ammar,PATIENT
+U001,jay,Password,JayChou,Medical Managers
+A002,lityang,Lityang,Lityang,Admin
