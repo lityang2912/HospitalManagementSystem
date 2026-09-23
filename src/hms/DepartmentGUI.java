@@ -36,7 +36,6 @@ public class DepartmentGUI extends JFrame {
 
         idField = new JTextField();
         idField.setBounds(160, 70, 150, 30);
-        idField.setEditable(false);
 
         JLabel nameLabel = new JLabel("Department Name:");
         nameLabel.setBounds(40, 120, 120, 30);
