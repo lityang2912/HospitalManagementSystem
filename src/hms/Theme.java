@@ -1,7 +1,10 @@
 package hms;
 
 import java.awt.Color;
+import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.GridBagConstraints;
+import java.awt.Insets;
 import java.awt.GridBagLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -86,6 +89,8 @@ public final class Theme {
     public static final int WINDOW_HEIGHT = 520;
     public static final int BUTTON_WIDTH = 300;
     public static final int BUTTON_HEIGHT = 50;
+    public static final int GAP = 20;
+    public static final int MARGIN = 30;
 
     /**
      * Builds the standard menu screen used by every role: a welcome line at
@@ -93,40 +98,69 @@ public final class Theme {
      * from each dashboard is what makes the four modules look identical.
      */
     public static void menu(JFrame frame, String welcomeText, JButton... buttons) {
-        JLabel welcome = new JLabel(welcomeText, SwingConstants.CENTER);
-        menu(frame, welcome, buttons);
+        menu(frame, new JLabel(welcomeText), buttons);
     }
 
     /**
-     * Same layout, but using a label the caller keeps a reference to - for a
-     * screen that updates its welcome line while it is open.
+     * The standard menu screen used by every role's dashboard:
+     *
+     *   name badge, top left
+     *   feature buttons in an aligned two-column grid
+     *       (an odd last button is centred on its own row)
+     *   Logout on its own, bottom right
+     *
+     * The LAST button passed is treated as Logout. Because all four
+     * dashboards call this one method, the four modules stay identical.
      */
-    public static void menu(JFrame frame, JLabel welcome, JButton... buttons) {
-        JPanel column = new JPanel();
-        column.setOpaque(false);
-        column.setLayout(new BoxLayout(column, BoxLayout.Y_AXIS));
+    public static void menu(JFrame frame, JLabel nameLabel, JButton... buttons) {
+        JButton logout = buttons.length > 0 ? buttons[buttons.length - 1] : null;
+        int featureCount = logout == null ? 0 : buttons.length - 1;
 
-        welcome.setHorizontalAlignment(SwingConstants.CENTER);
-        welcome.setAlignmentX(Component.CENTER_ALIGNMENT);
-        styleTitle(welcome);
-        column.add(welcome);
-        column.add(Box.createVerticalStrut(30));
+        // --- name badge, top left ---
+        nameLabel.setHorizontalAlignment(SwingConstants.LEFT);
+        nameLabel.setFont(nameLabel.getFont().deriveFont(Font.BOLD, 18f));
+        nameLabel.setForeground(TITLE_TEXT);
+        JPanel header = new JPanel(new BorderLayout());
+        header.setOpaque(false);
+        header.add(nameLabel, BorderLayout.WEST);
 
-        for (JButton b : buttons) {
-            Dimension size = new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT);
+        // --- feature buttons: aligned two-column grid ---
+        JPanel grid = new JPanel(new GridBagLayout());
+        grid.setOpaque(false);
+        GridBagConstraints gc = new GridBagConstraints();
+        gc.insets = new Insets(GAP / 2, GAP / 2, GAP / 2, GAP / 2);
+        gc.fill = GridBagConstraints.NONE;
+
+        Dimension size = new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT);
+        for (int i = 0; i < featureCount; i++) {
+            JButton b = buttons[i];
             b.setPreferredSize(size);
             b.setMinimumSize(size);
             b.setMaximumSize(size);
-            b.setAlignmentX(Component.CENTER_ALIGNMENT);
-            column.add(b);
-            column.add(Box.createVerticalStrut(12));
+
+            boolean lastAndAlone = (i == featureCount - 1) && (featureCount % 2 == 1);
+            gc.gridx = lastAndAlone ? 0 : i % 2;
+            gc.gridy = i / 2;
+            gc.gridwidth = lastAndAlone ? 2 : 1;      // odd one out spans both columns
+            grid.add(b, gc);
         }
 
-        JPanel outer = new JPanel(new GridBagLayout());   // centres the column
-        outer.setBackground(BACKGROUND);
-        outer.add(column);
+        // --- logout, bottom right ---
+        JPanel footer = new JPanel(new BorderLayout());
+        footer.setOpaque(false);
+        if (logout != null) {
+            logout.setPreferredSize(new Dimension(BUTTON_WIDTH / 2, BUTTON_HEIGHT));
+            footer.add(logout, BorderLayout.EAST);
+        }
 
-        frame.setContentPane(outer);
+        JPanel content = new JPanel(new BorderLayout(0, GAP));
+        content.setBackground(BACKGROUND);
+        content.setBorder(BorderFactory.createEmptyBorder(MARGIN, MARGIN, MARGIN, MARGIN));
+        content.add(header, BorderLayout.NORTH);
+        content.add(grid, BorderLayout.CENTER);
+        content.add(footer, BorderLayout.SOUTH);
+
+        frame.setContentPane(content);
         frame.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
         frame.setLocationRelativeTo(null);
         apply(frame);

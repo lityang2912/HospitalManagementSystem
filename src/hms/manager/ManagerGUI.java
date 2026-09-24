@@ -38,7 +38,7 @@ public class ManagerGUI extends JFrame {
         });
 
         // Standard menu layout shared by every role's dashboard
-        hms.Theme.menu(this, "Medical Manager Dashboard",
+        hms.Theme.menu(this, "Welcome, " + currentManager.getName(),
                 profileButton, departmentButton, shiftButton, reportButton, logoutButton);
     }
 }

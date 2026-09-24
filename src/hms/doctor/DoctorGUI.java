@@ -46,7 +46,7 @@ public class DoctorGUI extends JFrame {
         });
 
         // Standard menu layout shared by every role's dashboard
-        hms.Theme.menu(this, "Welcome, Dr. " + currentDoctor.getName(),
+        hms.Theme.menu(this, "Welcome, " + currentDoctor.getName(),
                 editProfileButton, vitalSignsButton, consultationButton,
                 prescriptionButton, requestButton, logoutButton);
     }

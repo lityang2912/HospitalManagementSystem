@@ -92,8 +92,8 @@ public class PatientDashboard extends javax.swing.JFrame {
             }
         }
         setTitle("Patient Dashboard - " + currentPatient.getName());
-        welcomeLabel.setText("Welcome, " + currentPatient.getName() + " (" + currentPatient.getId() + ")  -  "
-                + upcoming + " upcoming appointment" + (upcoming == 1 ? "" : "s"));
+        welcomeLabel.setText("Welcome, " + currentPatient.getName()
+                + "   (" + upcoming + " upcoming appointment" + (upcoming == 1 ? "" : "s") + ")");
     }
 
     /**

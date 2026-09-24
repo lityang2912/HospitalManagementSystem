@@ -23,7 +23,7 @@ public class AdminMenuGUI extends javax.swing.JFrame {
         initComponents();
 
         // Standard menu layout shared by every role's dashboard
-        hms.Theme.menu(this, "Administrator", ManageUserBtn, AssignDoctorBtn,
+        hms.Theme.menu(this, "Welcome, Administrator", ManageUserBtn, AssignDoctorBtn,
                 ManageAssetBtn, RatenInsuranceBtn, LogoutBtn);
     }
 
