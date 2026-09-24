@@ -62,7 +62,6 @@ public class PatientDashboard extends javax.swing.JFrame {
         historyButton.addActionListener(e -> open(new HistoryForm(currentPatient, appointmentService)));
         billingButton.addActionListener(e -> open(new BillingForm(currentPatient, appointmentService, billingService)));
         feedbackButton.addActionListener(e -> open(new FeedbackForm(currentPatient, appointmentService, feedbackService)));
-        profileButton.addActionListener(e -> open(new ProfileForm(currentPatient, loginService)));
         logoutButton.addActionListener(e -> {
             dispose();
             new Patient_LoginGUI().setVisible(true);
@@ -108,7 +107,6 @@ public class PatientDashboard extends javax.swing.JFrame {
         historyButton = new javax.swing.JButton();
         billingButton = new javax.swing.JButton();
         feedbackButton = new javax.swing.JButton();
-        profileButton = new javax.swing.JButton();
         logoutButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -126,8 +124,6 @@ public class PatientDashboard extends javax.swing.JFrame {
         billingButton.setText("Billing");
 
         feedbackButton.setText("Feedback");
-
-        profileButton.setText("Edit Profile");
 
         logoutButton.setText("Log out");
 
@@ -150,10 +146,7 @@ public class PatientDashboard extends javax.swing.JFrame {
                                 .addComponent(historyButton, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(24, 24, 24)
                                 .addComponent(billingButton, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(feedbackButton, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(24, 24, 24)
-                                .addComponent(profileButton, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(feedbackButton, javax.swing.GroupLayout.PREFERRED_SIZE, 584, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
@@ -175,9 +168,7 @@ public class PatientDashboard extends javax.swing.JFrame {
                     .addComponent(historyButton, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(billingButton, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(feedbackButton, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(profileButton, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(feedbackButton, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(40, 40, 40)
                 .addComponent(logoutButton, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(30, Short.MAX_VALUE))
@@ -221,6 +212,5 @@ public class PatientDashboard extends javax.swing.JFrame {
     private javax.swing.JButton feedbackButton;
     private javax.swing.JButton historyButton;
     private javax.swing.JButton logoutButton;
-    private javax.swing.JButton profileButton;
     // End of variables declaration//GEN-END:variables
 }

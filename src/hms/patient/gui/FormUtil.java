@@ -124,21 +124,21 @@ public final class FormUtil {
         }
     }
 
-    static void info(Component parent, String message) {
+    public static void info(Component parent, String message) {
         JOptionPane.showMessageDialog(parent, message, "HMS", JOptionPane.INFORMATION_MESSAGE);
     }
 
-    static void error(Component parent, String message) {
+    public static void error(Component parent, String message) {
         error(parent, "Error", message);
     }
 
     /** Error dialog with a title that says WHAT failed, e.g. "Booking failed". */
-    static void error(Component parent, String title, String message) {
+    public static void error(Component parent, String title, String message) {
         JOptionPane.showMessageDialog(parent, message, title, JOptionPane.ERROR_MESSAGE);
     }
 
     /** Warning dialog for "you need to do something first" situations. */
-    static void warn(Component parent, String title, String message) {
+    public static void warn(Component parent, String title, String message) {
         JOptionPane.showMessageDialog(parent, message, title, JOptionPane.WARNING_MESSAGE);
     }
 

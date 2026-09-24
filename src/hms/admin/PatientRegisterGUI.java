@@ -1,7 +1,9 @@
-package hms.patient.gui;
+package hms.admin;
 
 import hms.LoginService;
 import hms.Patient;
+import hms.patient.gui.FormUtil;
+import hms.patient.gui.PatientDashboard;
 import javax.swing.JFrame;
 
 

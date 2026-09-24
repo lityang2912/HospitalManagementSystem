@@ -6,7 +6,7 @@ import hms.manager.ManagerGUI;
 import hms.patient.gui.FormUtil;
 
 import hms.patient.gui.PatientDashboard;
-import hms.patient.gui.PatientRegisterGUI;
+import hms.admin.PatientRegisterGUI;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 

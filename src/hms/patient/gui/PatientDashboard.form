@@ -41,11 +41,7 @@
                               <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                               <Component id="billingButton" min="-2" pref="280" max="-2" attributes="0"/>
                           </Group>
-                          <Group type="102" attributes="0">
-                              <Component id="feedbackButton" min="-2" pref="280" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
-                              <Component id="profileButton" min="-2" pref="280" max="-2" attributes="0"/>
-                          </Group>
+                          <Component id="feedbackButton" min="-2" pref="584" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                   </Group>
@@ -75,10 +71,7 @@
                   <Component id="billingButton" alignment="3" min="-2" pref="60" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="feedbackButton" alignment="3" min="-2" pref="60" max="-2" attributes="0"/>
-                  <Component id="profileButton" alignment="3" min="-2" pref="60" max="-2" attributes="0"/>
-              </Group>
+              <Component id="feedbackButton" min="-2" pref="60" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
               <Component id="logoutButton" min="-2" pref="44" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="30" max="32767" attributes="0"/>
@@ -116,11 +109,6 @@
     <Component class="javax.swing.JButton" name="feedbackButton">
       <Properties>
         <Property name="text" type="java.lang.String" value="Feedback"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JButton" name="profileButton">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Edit Profile"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="logoutButton">
