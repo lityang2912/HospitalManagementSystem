@@ -31,7 +31,7 @@ public class LabRequestGUI extends JFrame {
         this.currentDoctor = currentDoctor;
 
         setTitle("Lab / X-Ray Request");
-        setSize(500, 350);
+        setSize(620, 460);          // same size for every child screen
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
 
@@ -75,6 +75,7 @@ public class LabRequestGUI extends JFrame {
         panel.add(cancelButton);
 
         add(panel);
+        setMinimumSize(getPreferredSize());
     }
 
     private void saveRequest() {

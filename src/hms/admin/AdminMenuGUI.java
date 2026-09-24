@@ -21,7 +21,10 @@ public class AdminMenuGUI extends javax.swing.JFrame {
      */
     public AdminMenuGUI() {
         initComponents();
-        hms.Theme.apply(this);
+
+        // Standard menu layout shared by every role's dashboard
+        hms.Theme.menu(this, "Administrator", ManageUserBtn, AssignDoctorBtn,
+                ManageAssetBtn, RatenInsuranceBtn, LogoutBtn);
     }
 
     /**
@@ -98,22 +101,22 @@ public class AdminMenuGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void AssignDoctorBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssignDoctorBtnActionPerformed
-        new AssignDoctor().setVisible(true);
+        hms.Theme.navigate(this, new AssignDoctor());
         this.dispose();
     }//GEN-LAST:event_AssignDoctorBtnActionPerformed
 
     private void ManageUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageUserBtnActionPerformed
-        new ManageUserGUI().setVisible(true);
+        hms.Theme.navigate(this, new ManageUserGUI());
         this.dispose();
     }//GEN-LAST:event_ManageUserBtnActionPerformed
 
     private void ManageAssetBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageAssetBtnActionPerformed
-        new AssetManagement().setVisible(true);
+        hms.Theme.navigate(this, new AssetManagement());
         this.dispose();
     }//GEN-LAST:event_ManageAssetBtnActionPerformed
 
     private void RatenInsuranceBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RatenInsuranceBtnActionPerformed
-        new SystemConfigGUI().setVisible(true);
+        hms.Theme.navigate(this, new SystemConfigGUI());
         this.dispose();
     }//GEN-LAST:event_RatenInsuranceBtnActionPerformed
 

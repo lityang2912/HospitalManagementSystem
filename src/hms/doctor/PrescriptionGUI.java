@@ -21,7 +21,7 @@ public class PrescriptionGUI extends JFrame {
         this.currentDoctor = currentDoctor;
 
         setTitle("Medication Prescription");
-        setSize(500, 350);
+        setSize(620, 460);          // same size for every child screen
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
 
@@ -59,6 +59,7 @@ public class PrescriptionGUI extends JFrame {
         panel.add(cancelButton);
 
         add(panel);
+        setMinimumSize(getPreferredSize());
     }
 
     private void savePrescription() {

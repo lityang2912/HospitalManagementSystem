@@ -29,7 +29,7 @@ public class ConsultationNotesGUI extends JFrame {
         this.currentDoctor = currentDoctor;
 
         setTitle("Consultation Notes");
-        setSize(500, 400);
+        setSize(620, 460);          // same size for every child screen
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
 
@@ -81,6 +81,7 @@ public class ConsultationNotesGUI extends JFrame {
         panel.add(cancelButton);
 
         add(panel);
+        setMinimumSize(getPreferredSize());
     }
 }
 

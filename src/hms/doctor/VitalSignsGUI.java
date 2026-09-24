@@ -31,7 +31,7 @@ public class VitalSignsGUI extends JFrame {
         this.currentDoctor = currentDoctor;
 
         setTitle("Patient Vital Signs");
-        setSize(500, 400);
+        setSize(620, 460);          // same size for every child screen
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
 
@@ -79,6 +79,7 @@ public class VitalSignsGUI extends JFrame {
         panel.add(cancelButton);
 
         add(panel);
+        setMinimumSize(getPreferredSize());
     }
 
     private void saveVitalSigns() {

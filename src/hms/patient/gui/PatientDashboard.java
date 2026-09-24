@@ -66,6 +66,10 @@ public class PatientDashboard extends javax.swing.JFrame {
             dispose();
             new LoginGUI().setVisible(true);
         });
+
+        // Standard menu layout shared by every role's dashboard
+        hms.Theme.menu(this, welcomeLabel, bookButton, appointmentsButton,
+                historyButton, billingButton, feedbackButton, logoutButton);
     }
 
     /** Shows a feature form; refreshes the welcome line when it closes. */
@@ -76,7 +80,7 @@ public class PatientDashboard extends javax.swing.JFrame {
                 refreshWelcome();
             }
         });
-        window.setVisible(true);
+        hms.Theme.navigate(this, window);   // one screen at a time
     }
 
     /** Welcome line with a live count of upcoming appointments. */

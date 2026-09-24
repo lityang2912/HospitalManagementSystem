@@ -20,7 +20,7 @@ public class EditProfileGUI extends JFrame {
         this.currentManager = currentManager;
 
         setTitle("Edit Profile");
-        setSize(400, 350);
+        setSize(620, 460);          // same size for every child screen
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
 
@@ -65,5 +65,6 @@ public class EditProfileGUI extends JFrame {
         panel.add(cancelButton);
 
         add(panel);
+        setMinimumSize(getPreferredSize());
     }
 }

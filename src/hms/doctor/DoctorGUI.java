@@ -17,85 +17,38 @@ public class DoctorGUI extends JFrame {
         this.currentDoctor = currentDoctor;
 
         setTitle("Doctor Dashboard");
-        setSize(400, 450);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
 
-        JPanel panel = new JPanel();
-        panel.setLayout(new GridLayout(7, 1, 10, 10));
-
-        JLabel welcomeLabel = new JLabel(
-                "Welcome, Dr. " + currentDoctor.getName(),
-                SwingConstants.CENTER
-        );
-
-        // Edit Profile
         JButton editProfileButton = new JButton("Edit Profile");
-        editProfileButton.addActionListener(e -> {
-            EditDoctorProfileGUI window =
-                    new EditDoctorProfileGUI(currentDoctor);
-            window.setVisible(true);
-        });
+        editProfileButton.addActionListener(e ->
+                hms.Theme.navigate(this, new EditDoctorProfileGUI(currentDoctor)));
 
-        // Patient Vital Signs
-        JButton vitalSignsButton =
-                new JButton("Patient Vital Signs");
-        
-        vitalSignsButton.addActionListener(e -> {
-        VitalSignsGUI window =
-            new VitalSignsGUI(currentDoctor);
-        window.setVisible(true);
-        });
+        JButton vitalSignsButton = new JButton("Patient Vital Signs");
+        vitalSignsButton.addActionListener(e ->
+                hms.Theme.navigate(this, new VitalSignsGUI(currentDoctor)));
 
-        // Consultation Notes
-        JButton consultationButton =
-                new JButton("Consultation Notes");
+        JButton consultationButton = new JButton("Consultation Notes");
+        consultationButton.addActionListener(e ->
+                hms.Theme.navigate(this, new ConsultationNotesGUI(currentDoctor)));
 
-        consultationButton.addActionListener(e -> {
-            ConsultationNotesGUI window =
-                    new ConsultationNotesGUI(currentDoctor);
-            window.setVisible(true);
-        });
+        JButton prescriptionButton = new JButton("Medication Prescription");
+        prescriptionButton.addActionListener(e ->
+                hms.Theme.navigate(this, new PrescriptionGUI(currentDoctor)));
 
-        // Medication Prescription
-        JButton prescriptionButton =
-                new JButton("Medication Prescription");
+        JButton requestButton = new JButton("Lab / X-Ray Request");
+        requestButton.addActionListener(e ->
+                hms.Theme.navigate(this, new LabRequestGUI(currentDoctor)));
 
-        prescriptionButton.addActionListener(e -> {
-            PrescriptionGUI window =
-                    new PrescriptionGUI(currentDoctor);
-            window.setVisible(true);
-        });
-
-        // Lab / X-Ray Request
-        JButton requestButton =
-                new JButton("Lab / X-Ray Request");
-        
-        requestButton.addActionListener(e -> {
-        LabRequestGUI window =
-            new LabRequestGUI(currentDoctor);
-        window.setVisible(true);
-        });
-
-        // Logout
-        JButton logoutButton =
-                new JButton("Logout");
-
+        JButton logoutButton = new JButton("Logout");
         logoutButton.addActionListener(e -> {
             dispose();
             new hms.LoginGUI().setVisible(true);
         });
 
-        panel.add(welcomeLabel);
-        panel.add(editProfileButton);
-        panel.add(vitalSignsButton);
-        panel.add(consultationButton);
-        panel.add(prescriptionButton);
-        panel.add(requestButton);
-        panel.add(logoutButton);
-
-        add(panel);
-        hms.Theme.apply(this);
+        // Standard menu layout shared by every role's dashboard
+        hms.Theme.menu(this, "Welcome, Dr. " + currentDoctor.getName(),
+                editProfileButton, vitalSignsButton, consultationButton,
+                prescriptionButton, requestButton, logoutButton);
     }
 
     public static void main(String[] args) {

@@ -1,6 +1,10 @@
 package hms;
 
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.GridBagLayout;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Font;
@@ -9,10 +13,13 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 
 /**
@@ -70,6 +77,81 @@ public final class Theme {
             "TextArea.font", "Spinner.font", "TabbedPane.font", "OptionPane.font"}) {
             UIManager.put(key, base);
         }
+    }
+
+    // ---------- Standard dashboard layout ----------
+
+    /** Every dashboard opens at this size, with buttons of this size. */
+    public static final int WINDOW_WIDTH = 760;
+    public static final int WINDOW_HEIGHT = 520;
+    public static final int BUTTON_WIDTH = 300;
+    public static final int BUTTON_HEIGHT = 50;
+
+    /**
+     * Builds the standard menu screen used by every role: a welcome line at
+     * the top, then equally sized buttons in a centred column. Using this
+     * from each dashboard is what makes the four modules look identical.
+     */
+    public static void menu(JFrame frame, String welcomeText, JButton... buttons) {
+        JLabel welcome = new JLabel(welcomeText, SwingConstants.CENTER);
+        menu(frame, welcome, buttons);
+    }
+
+    /**
+     * Same layout, but using a label the caller keeps a reference to - for a
+     * screen that updates its welcome line while it is open.
+     */
+    public static void menu(JFrame frame, JLabel welcome, JButton... buttons) {
+        JPanel column = new JPanel();
+        column.setOpaque(false);
+        column.setLayout(new BoxLayout(column, BoxLayout.Y_AXIS));
+
+        welcome.setHorizontalAlignment(SwingConstants.CENTER);
+        welcome.setAlignmentX(Component.CENTER_ALIGNMENT);
+        styleTitle(welcome);
+        column.add(welcome);
+        column.add(Box.createVerticalStrut(30));
+
+        for (JButton b : buttons) {
+            Dimension size = new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT);
+            b.setPreferredSize(size);
+            b.setMinimumSize(size);
+            b.setMaximumSize(size);
+            b.setAlignmentX(Component.CENTER_ALIGNMENT);
+            column.add(b);
+            column.add(Box.createVerticalStrut(12));
+        }
+
+        JPanel outer = new JPanel(new GridBagLayout());   // centres the column
+        outer.setBackground(BACKGROUND);
+        outer.add(column);
+
+        frame.setContentPane(outer);
+        frame.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
+        frame.setLocationRelativeTo(null);
+        apply(frame);
+    }
+
+    // ---------- Navigation: one window at a time ----------
+
+    /**
+     * Opens {@code to} and hides {@code from}, so only one screen is on
+     * display at a time. When the child window closes, the parent comes
+     * back - the desktop equivalent of navigating to a page and pressing
+     * Back. The child must use DISPOSE_ON_CLOSE, which this sets.
+     */
+    public static void navigate(final JFrame from, final JFrame to) {
+        to.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        to.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                from.setVisible(true);
+                from.toFront();
+            }
+        });
+        from.setVisible(false);
+        to.setLocationRelativeTo(null);
+        to.setVisible(true);
     }
 
     /** Big heading style, used at the top of a screen. */
