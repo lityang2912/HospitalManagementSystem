@@ -28,8 +28,16 @@ public class ManagerGUI extends JFrame {
                 hms.Theme.navigate(this, new EditProfileGUI(currentManager)));
 
         JButton departmentButton = new JButton("Manage Departments");
+        departmentButton.addActionListener(e ->
+                hms.Theme.navigate(this, new DepartmentGUI()));
+
         JButton shiftButton = new JButton("Manage Doctor Shifts");
+        shiftButton.addActionListener(e ->
+                hms.Theme.navigate(this, new DoctorShiftGUI()));
+
         JButton reportButton = new JButton("View Hospital Reports");
+        reportButton.addActionListener(e ->
+                hms.Theme.navigate(this, new HospitalReportGUI()));
 
         JButton logoutButton = new JButton("Logout");
         logoutButton.addActionListener(e -> {

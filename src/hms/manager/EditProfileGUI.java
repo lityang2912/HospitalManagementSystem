@@ -50,6 +50,36 @@ public class EditProfileGUI extends JFrame {
 
         JButton saveButton = new JButton("Save");
         saveButton.setBounds(100, 230, 100, 40);
+        
+        saveButton.addActionListener(e -> {
+
+            String username = usernameField.getText().trim();
+            String password = new String(passwordField.getPassword()).trim();
+            String name = nameField.getText().trim();
+
+            if (username.isEmpty()
+                    || password.isEmpty()
+                    || name.isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                        this,
+                        "Please fill in all fields."
+                );
+
+                return;
+            }
+
+            currentManager.setUsername(username);
+            currentManager.setPassword(password);
+            currentManager.setName(name);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                "Profile updated successfully."
+        );
+
+            dispose();
+        });
 
         JButton cancelButton = new JButton("Cancel");
         cancelButton.setBounds(210, 230, 100, 40);
