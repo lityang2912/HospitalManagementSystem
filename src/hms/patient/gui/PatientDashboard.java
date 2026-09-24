@@ -62,14 +62,16 @@ public class PatientDashboard extends javax.swing.JFrame {
         historyButton.addActionListener(e -> open(new HistoryForm(currentPatient, appointmentService)));
         billingButton.addActionListener(e -> open(new BillingForm(currentPatient, appointmentService, billingService)));
         feedbackButton.addActionListener(e -> open(new FeedbackForm(currentPatient, appointmentService, feedbackService)));
+        profileButton.addActionListener(e -> open(new ProfileForm(currentPatient, loginService)));
         logoutButton.addActionListener(e -> {
             dispose();
             new LoginGUI().setVisible(true);
         });
 
         // Standard menu layout shared by every role's dashboard
+        // Grid order: day-to-day tasks first, Edit Profile last, Logout on its own
         hms.Theme.menu(this, welcomeLabel, bookButton, appointmentsButton,
-                historyButton, billingButton, feedbackButton, logoutButton);
+                historyButton, billingButton, feedbackButton, profileButton, logoutButton);
     }
 
     /** Shows a feature form; refreshes the welcome line when it closes. */
@@ -111,6 +113,7 @@ public class PatientDashboard extends javax.swing.JFrame {
         historyButton = new javax.swing.JButton();
         billingButton = new javax.swing.JButton();
         feedbackButton = new javax.swing.JButton();
+        profileButton = new javax.swing.JButton();
         logoutButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -128,6 +131,8 @@ public class PatientDashboard extends javax.swing.JFrame {
         billingButton.setText("Billing");
 
         feedbackButton.setText("Feedback");
+
+        profileButton.setText("Edit Profile");
 
         logoutButton.setText("Log out");
 
@@ -216,5 +221,6 @@ public class PatientDashboard extends javax.swing.JFrame {
     private javax.swing.JButton feedbackButton;
     private javax.swing.JButton historyButton;
     private javax.swing.JButton logoutButton;
+    private javax.swing.JButton profileButton;
     // End of variables declaration//GEN-END:variables
 }

@@ -111,6 +111,11 @@
         <Property name="text" type="java.lang.String" value="Feedback"/>
       </Properties>
     </Component>
+    <Component class="javax.swing.JButton" name="profileButton">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Edit Profile"/>
+      </Properties>
+    </Component>
     <Component class="javax.swing.JButton" name="logoutButton">
       <Properties>
         <Property name="text" type="java.lang.String" value="Log out"/>
