@@ -2,7 +2,7 @@ package hms.patient;
 
 import hms.LoginService;
 import hms.UserFileHandler;
-import hms.user;
+import hms.User;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -18,7 +18,7 @@ public class DoctorDirectory {
     /** Returns doctors in file order, keyed by userId (empty if none registered). */
     public static Map<String, String> loadDoctors() {
         Map<String, String> doctors = new LinkedHashMap<>();
-        for (user u : new LoginService().getUsersByRole(UserFileHandler.ROLE_DOCTOR)) {
+        for (User u : new LoginService().getUsersByRole(UserFileHandler.ROLE_DOCTOR)) {
             doctors.put(u.getId(), u.getName());
         }
         return doctors;

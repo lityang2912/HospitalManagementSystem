@@ -13,7 +13,7 @@ import java.util.List;
 public class LoginService {
 
     private final UserFileHandler fileHandler;
-    private final List<user> users;
+    private final List<User> users;
 
     public LoginService() {
         this(new UserFileHandler());
@@ -28,8 +28,8 @@ public class LoginService {
      * Returns the matching user, or null if the username/password pair is
      * wrong. Username is case-insensitive, password is exact.
      */
-    public user login(String username, String password) {
-        for (user u : users) {
+    public User login(String username, String password) {
+        for (User u : users) {
             if (u.getUsername().equalsIgnoreCase(username.trim())
                     && u.getPassword().equals(password)) {
                 return u;
@@ -39,9 +39,9 @@ public class LoginService {
     }
 
     /** All users with the given role (e.g. every doctor for the booking screen). */
-    public List<user> getUsersByRole(String role) {
-        List<user> result = new ArrayList<>();
-        for (user u : users) {
+    public List<User> getUsersByRole(String role) {
+        List<User> result = new ArrayList<>();
+        for (User u : users) {
             if (u.getRole().equalsIgnoreCase(role)) {
                 result.add(u);
             }
@@ -70,7 +70,7 @@ public class LoginService {
      * as registration, except the user's own current username is not
      * counted as "taken".
      */
-    public void updateProfile(user account, String username, String password, String name) {
+    public void updateProfile(User account, String username, String password, String name) {
         username = username.trim();
         name = name.trim();
         validateProfile(username, password, name, account);
@@ -89,7 +89,7 @@ public class LoginService {
      * breaks the rules. {@code self} is the account being edited (so its own
      * username is allowed), or null when registering.
      */
-    private void validateProfile(String username, String password, String name, user self) {
+    private void validateProfile(String username, String password, String name, User self) {
         if (username.isEmpty() || password.isEmpty() || name.isEmpty()) {
             throw new IllegalArgumentException("Username, password and name are all required.");
         }
@@ -133,7 +133,7 @@ public class LoginService {
     }
 
     public boolean usernameExists(String username) {
-        for (user u : users) {
+        for (User u : users) {
             if (u.getUsername().equalsIgnoreCase(username.trim())) {
                 return true;
             }

@@ -1,5 +1,7 @@
 package hms.patient.gui;
 
+import hms.patient.AppointmentService;
+
 import hms.patient.*;
 
 import java.awt.Color;

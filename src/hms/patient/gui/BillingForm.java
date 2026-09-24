@@ -1,5 +1,10 @@
 package hms.patient.gui;
 
+import hms.patient.Appointment;
+import hms.patient.AppointmentService;
+import hms.patient.Billing;
+import hms.patient.BillingService;
+
 import hms.Patient;
 import hms.patient.*;
 import javax.swing.table.DefaultTableModel;

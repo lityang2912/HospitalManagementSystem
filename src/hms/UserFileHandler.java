@@ -14,7 +14,7 @@ package hms;
  *
  * @author Yousef
  */
-public class UserFileHandler extends FileHandler<user> {
+public class UserFileHandler extends FileHandler<User> {
 
     public static final String ROLE_ADMIN = "ADMIN";
     public static final String ROLE_DOCTOR = "DOCTOR";
@@ -26,12 +26,12 @@ public class UserFileHandler extends FileHandler<user> {
     }
 
     @Override
-    protected String toLine(user obj) {
+    protected String toLine(User obj) {
         return obj.getId() + "," + obj.getUsername() + "," + obj.getPassword() + "," + obj.getName() + "," + obj.getRole();
     }
 
     @Override
-    protected user fromLine(String line) {
+    protected User fromLine(String line) {
         String[] parts = line.split(",");
         if (parts.length < 5) {
             return null;                      // damaged line: skipped by loadAll()
@@ -49,12 +49,12 @@ public class UserFileHandler extends FileHandler<user> {
             return new Patient(id, username, password, name);
         }
         if (isRole(role, ROLE_MANAGER)) {
-            return new manager(id, username, password, name);
+            return new Manager(id, username, password, name);
         }
         if (isRole(role, ROLE_DOCTOR)) {
-            return new doctor(id, username, password, name);
+            return new Doctor(id, username, password, name);
         }
-        return new user(id, username, password, name, role);   // e.g. ADMIN
+        return new User(id, username, password, name, role);   // e.g. ADMIN
     }
 
     /**

@@ -1,5 +1,10 @@
 package hms;
 
+import hms.admin.AdminMenuGUI;
+import hms.doctor.DoctorGUI;
+import hms.manager.ManagerGUI;
+import hms.patient.gui.FormUtil;
+
 import hms.patient.gui.PatientDashboard;
 import hms.patient.gui.PatientRegisterGUI;
 import javax.swing.JFrame;
@@ -41,7 +46,7 @@ public class Patient_LoginGUI extends javax.swing.JFrame {
                     "Login", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        user u = loginService.login(username, password);
+        User u = loginService.login(username, password);
         if (u == null) {
             JOptionPane.showMessageDialog(this, "Incorrect username or password.",
                     "Login failed", JOptionPane.ERROR_MESSAGE);
@@ -55,14 +60,14 @@ public class Patient_LoginGUI extends javax.swing.JFrame {
      * Polymorphic dispatch on the concrete subclass built by
      * UserFileHandler: each role gets its own dashboard.
      */
-    private void openDashboard(user u) {
+    private void openDashboard(User u) {
         JFrame dashboard;
         if (u instanceof Patient) {
             dashboard = new PatientDashboard((Patient) u, loginService);
-        } else if (u instanceof manager) {
-            dashboard = new ManagerGUI((manager) u);
-        } else if (u instanceof doctor) {
-            dashboard = new DoctorGUI((doctor) u);
+        } else if (u instanceof Manager) {
+            dashboard = new ManagerGUI((Manager) u);
+        } else if (u instanceof Doctor) {
+            dashboard = new DoctorGUI((Doctor) u);
         } else if (UserFileHandler.isRole(u.getRole(), UserFileHandler.ROLE_ADMIN)) {
             dashboard = new AdminMenuGUI();
         } else {

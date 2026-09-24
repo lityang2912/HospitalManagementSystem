@@ -4,6 +4,11 @@
  */
 package hms.patient.gui;
 
+import hms.patient.Appointment;
+import hms.patient.AppointmentService;
+import hms.patient.BillingService;
+import hms.patient.FeedbackService;
+
 import hms.patient.*;
 
 import hms.Patient_LoginGUI;

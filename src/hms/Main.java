@@ -4,6 +4,8 @@
  */
 package hms;
 
+import hms.manager.ManagerGUI;
+
 /**
  *
  * @author litya
@@ -15,7 +17,7 @@ public class Main {
      */
     public static void main(String[] args) {
         // TODO code application logic here
-         manager currentManager = new manager(
+         Manager currentManager = new Manager(
                 "M001",
                 "manager01",
                 "1234",

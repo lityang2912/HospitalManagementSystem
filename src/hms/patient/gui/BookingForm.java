@@ -1,5 +1,11 @@
 package hms.patient.gui;
 
+import hms.patient.Appointment;
+import hms.patient.AppointmentService;
+import hms.patient.Billing;
+import hms.patient.BillingService;
+import hms.patient.DoctorDirectory;
+
 import hms.Patient;
 import hms.patient.*;
 import java.time.LocalTime;
