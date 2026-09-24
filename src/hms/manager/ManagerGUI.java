@@ -38,7 +38,8 @@ public class ManagerGUI extends JFrame {
         });
 
         // Standard menu layout shared by every role's dashboard
+        // Grid order: main tasks first, Edit Profile last, Logout on its own
         hms.Theme.menu(this, "Welcome, " + currentManager.getName(),
-                profileButton, departmentButton, shiftButton, reportButton, logoutButton);
+                departmentButton, shiftButton, reportButton, profileButton, logoutButton);
     }
 }
