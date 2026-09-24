@@ -19,7 +19,7 @@ public class DoctorDirectory {
     public static Map<String, String> loadDoctors() {
         Map<String, String> doctors = new LinkedHashMap<>();
         for (user u : new LoginService().getUsersByRole(UserFileHandler.ROLE_DOCTOR)) {
-            doctors.put(u.getUserId(), u.getName());
+            doctors.put(u.getId(), u.getName());
         }
         return doctors;
     }

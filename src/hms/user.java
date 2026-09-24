@@ -8,7 +8,7 @@ package hms;
  *
  * @author litya
  */
-public class user {
+public class user implements Identifiable {
     private String id;
     private String username;
     private String password;
@@ -23,6 +23,7 @@ public class user {
         this.role = role;
     }
 
+    @Override
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 

@@ -97,7 +97,7 @@ public class BookingForm extends javax.swing.JFrame {
         }
         try {
             Appointment appt = appointmentService.book(
-                    currentPatient.getUserId(), doctorId, chosenDate, (LocalTime) slot);
+                    currentPatient.getId(), doctorId, chosenDate, (LocalTime) slot);
             Billing bill = billingService.payForAppointment(appt);
             FormUtil.info(this, "Booked!\n\n" + appt + "\n" + bill);
             dispose();

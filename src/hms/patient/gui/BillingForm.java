@@ -25,7 +25,7 @@ public class BillingForm extends javax.swing.JFrame {
         billingTable.setModel(model);
         backButton.addActionListener(e -> dispose());
 
-        java.util.List<Appointment> mine = appointmentService.getAppointmentsForPatient(patient.getUserId());
+        java.util.List<Appointment> mine = appointmentService.getAppointmentsForPatient(patient.getId());
         for (Billing b : billingService.getBillsForAppointments(mine)) {
             model.addRow(new Object[]{b.getBillingId(), b.getAppointmentId(),
                 String.format("%.2f", b.getAmount()), b.getPaymentDate()});

@@ -16,6 +16,11 @@ package hms;
  */
 public class UserFileHandler extends FileHandler<user> {
 
+    public static final String ROLE_ADMIN = "ADMIN";
+    public static final String ROLE_DOCTOR = "DOCTOR";
+    public static final String ROLE_MANAGER = "MANAGER";
+    public static final String ROLE_PATIENT = "PATIENT";
+
     public UserFileHandler() {
         super("data/users.txt");
     }
@@ -28,9 +33,36 @@ public class UserFileHandler extends FileHandler<user> {
     @Override
     protected user fromLine(String line) {
         String[] parts = line.split(",");
-        if (parts.length >= 5) {
-            return new user(parts[0].trim(), parts[1].trim(), parts[2].trim(), parts[3].trim(), parts[4].trim());
+        if (parts.length < 5) {
+            return null;                      // damaged line: skipped by loadAll()
         }
-        return null;
+        String id = parts[0].trim();
+        String username = parts[1].trim();
+        String password = parts[2].trim();
+        String name = parts[3].trim();
+        String role = parts[4].trim();
+
+        // Factory: build the subclass that matches the role, so the login
+        // screen can dispatch with instanceof and each role gets its own
+        // dashboard. Unknown roles fall back to a plain user.
+        if (isRole(role, ROLE_PATIENT)) {
+            return new Patient(id, username, password, name);
+        }
+        if (isRole(role, ROLE_MANAGER)) {
+            return new manager(id, username, password, name);
+        }
+        if (isRole(role, ROLE_DOCTOR)) {
+            return new doctor(id, username, password, name);
+        }
+        return new user(id, username, password, name, role);   // e.g. ADMIN
+    }
+
+    /**
+     * Role matching that tolerates the different spellings used across the
+     * modules ("MANAGER", "Medical Manager", "Medical Managers"), so a user
+     * created on any screen still reaches the right dashboard.
+     */
+    public static boolean isRole(String role, String expected) {
+        return role != null && role.trim().toUpperCase().contains(expected);
     }
 }

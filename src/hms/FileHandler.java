@@ -62,7 +62,10 @@ public abstract class FileHandler<T> {
                 }
                 // Dynamic dispatch: the parent's loop calls whichever
                 // fromLine() the concrete subclass implemented.
-                items.add(fromLine(line));
+                T item = fromLine(line);
+                if (item != null) {          // a damaged line is skipped, not fatal
+                    items.add(item);
+                }
             }
         } catch (IOException e) {
             System.err.println("Could not read " + filePath + ": " + e.getMessage());

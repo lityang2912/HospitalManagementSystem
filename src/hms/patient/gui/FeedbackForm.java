@@ -42,7 +42,7 @@ public class FeedbackForm extends javax.swing.JFrame {
     }
 
     private void refresh() {
-        List<Appointment> mine = appointmentService.getAppointmentsForPatient(currentPatient.getUserId());
+        List<Appointment> mine = appointmentService.getAppointmentsForPatient(currentPatient.getId());
         appointmentBox.removeAllItems();
         for (Appointment a : mine) {
             if (feedbackService.canGiveFeedback(a)) {

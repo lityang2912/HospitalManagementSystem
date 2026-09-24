@@ -28,7 +28,7 @@ public class HistoryForm extends javax.swing.JFrame {
         backButton.addActionListener(e -> dispose());
 
         Map<String, String> doctors = DoctorDirectory.loadDoctors();
-        for (Appointment a : appointmentService.getAppointmentsForPatient(patient.getUserId())) {
+        for (Appointment a : appointmentService.getAppointmentsForPatient(patient.getId())) {
             boolean happened = a.getStatus().equals(Appointment.COMPLETED)
                     || (a.getStatus().equals(Appointment.BOOKED) && a.hasOccurred());
             if (happened) {

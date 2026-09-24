@@ -63,6 +63,8 @@ public class Patient_LoginGUI extends javax.swing.JFrame {
             dashboard = new ManagerGUI((manager) u);
         } else if (u instanceof doctor) {
             dashboard = new DoctorGUI((doctor) u);
+        } else if (UserFileHandler.isRole(u.getRole(), UserFileHandler.ROLE_ADMIN)) {
+            dashboard = new AdminMenuGUI();
         } else {
             JOptionPane.showMessageDialog(this,
                     "Logged in as " + u.getName() + " (" + u.getRole() + ").\n"

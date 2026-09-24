@@ -78,13 +78,13 @@ public class PatientDashboard extends javax.swing.JFrame {
     /** Welcome line with a live count of upcoming appointments. */
     private void refreshWelcome() {
         int upcoming = 0;
-        for (Appointment a : appointmentService.getAppointmentsForPatient(currentPatient.getUserId())) {
+        for (Appointment a : appointmentService.getAppointmentsForPatient(currentPatient.getId())) {
             if (a.getStatus().equals(Appointment.BOOKED) && !a.hasOccurred()) {
                 upcoming++;
             }
         }
         setTitle("Patient Dashboard - " + currentPatient.getName());
-        welcomeLabel.setText("Welcome, " + currentPatient.getName() + " (" + currentPatient.getUserId() + ")  -  "
+        welcomeLabel.setText("Welcome, " + currentPatient.getName() + " (" + currentPatient.getId() + ")  -  "
                 + upcoming + " upcoming appointment" + (upcoming == 1 ? "" : "s"));
     }
 

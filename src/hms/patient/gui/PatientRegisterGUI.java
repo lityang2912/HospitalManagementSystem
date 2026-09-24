@@ -47,7 +47,7 @@ public class PatientRegisterGUI extends javax.swing.JFrame {
         }
         try {
             Patient patient = loginService.registerPatient(usernameField.getText(), password, nameField.getText());
-            FormUtil.info(this, "Welcome, " + patient.getName() + "!\nYour patient ID is " + patient.getUserId()
+            FormUtil.info(this, "Welcome, " + patient.getName() + "!\nYour patient ID is " + patient.getId()
                     + ".\nYou are now logged in.");
             new PatientDashboard(patient, loginService).setVisible(true);
             loginWindow.dispose();

@@ -43,7 +43,7 @@ public class AppointmentsForm extends javax.swing.JFrame {
 
     private void refresh() {
         model.setRowCount(0);
-        for (Appointment a : appointmentService.getAppointmentsForPatient(currentPatient.getUserId())) {
+        for (Appointment a : appointmentService.getAppointmentsForPatient(currentPatient.getId())) {
             model.addRow(new Object[]{a.getAppointmentId(), FormUtil.doctorLabel(doctors, a.getDoctorId()),
                 a.getDate(), a.getTime(), a.getStatus()});
         }
