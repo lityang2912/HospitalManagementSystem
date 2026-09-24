@@ -46,9 +46,10 @@ public class DoctorGUI extends JFrame {
         });
 
         // Standard menu layout shared by every role's dashboard
+        // Grid order: day-to-day tasks first, Edit Profile last, Logout on its own
         hms.Theme.menu(this, "Welcome, " + currentDoctor.getName(),
-                editProfileButton, vitalSignsButton, consultationButton,
-                prescriptionButton, requestButton, logoutButton);
+                vitalSignsButton, consultationButton, prescriptionButton,
+                requestButton, editProfileButton, logoutButton);
     }
 
     public static void main(String[] args) {
