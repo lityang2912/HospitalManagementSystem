@@ -14,7 +14,7 @@ public class doctor extends user {
     }
 
     public doctor(String userId, String username, String password, String name, String specialization) {
-        super(userId, username, password, name, UserFileHandler.ROLE_DOCTOR);
+        super(userId, username, password, name, "DOCTOR");
         this.specialization = specialization;
     }
 

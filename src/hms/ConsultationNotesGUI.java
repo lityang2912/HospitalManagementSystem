@@ -41,7 +41,7 @@ public class ConsultationNotesGUI extends JFrame {
         // Doctor ID
         panel.add(new JLabel("Doctor ID:"));
         JTextField doctorIdField =
-                new JTextField(currentDoctor.getUserId());
+        new JTextField(currentDoctor.getId());
         doctorIdField.setEditable(false);
         panel.add(doctorIdField);
 

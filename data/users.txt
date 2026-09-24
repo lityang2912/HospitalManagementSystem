@@ -6,3 +6,5 @@ P002,Yousef,A123456,Yousef Basem,PATIENT
 P003,Na,0000,Nasr,PATIENT
 P004,Am,A13345,Ammar,PATIENT
 P005,A,1111111a,Ali Mo,PATIENT
+U001,jay,Password,JayChou,Medical Managers
+A002,lityang,Lityang,Lityang,Admin

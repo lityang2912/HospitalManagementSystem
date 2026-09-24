@@ -16,46 +16,21 @@ package hms;
  */
 public class UserFileHandler extends FileHandler<user> {
 
-    public static final String FILE_PATH = "data/users.txt";
-
-    public static final String ROLE_ADMIN = "ADMIN";
-    public static final String ROLE_DOCTOR = "DOCTOR";
-    public static final String ROLE_MANAGER = "MANAGER";
-    public static final String ROLE_PATIENT = "PATIENT";
-
     public UserFileHandler() {
-        super(FILE_PATH);
+        super("data/users.txt");
     }
 
     @Override
-    protected String toLine(user u) {
-        return String.join(SEPARATOR,
-                u.getUserId(),
-                u.getUsername(),
-                u.getPassword(),
-                u.getName(),
-                u.getRole());
+    protected String toLine(user obj) {
+        return obj.getId() + "," + obj.getUsername() + "," + obj.getPassword() + "," + obj.getName() + "," + obj.getRole();
     }
 
     @Override
     protected user fromLine(String line) {
-        String[] f = line.split(SEPARATOR);
-        String userId = f[0].trim();
-        String username = f[1].trim();
-        String password = f[2].trim();
-        String name = f[3].trim();
-        String role = f[4].trim().toUpperCase();
-
-        switch (role) {
-            case ROLE_PATIENT:
-                return new Patient(userId, username, password, name);
-            case ROLE_MANAGER:
-                return new manager(userId, username, password, name);
-            case ROLE_DOCTOR:
-                return new doctor(userId, username, password, name);
-            default:
-                // admin has no constructor yet (Member 1)
-                return new user(userId, username, password, name, role);
+        String[] parts = line.split(",");
+        if (parts.length >= 5) {
+            return new user(parts[0].trim(), parts[1].trim(), parts[2].trim(), parts[3].trim(), parts[4].trim());
         }
+        return null;
     }
 }
