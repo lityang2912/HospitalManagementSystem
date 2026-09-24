@@ -18,7 +18,7 @@ public class DoctorGUI extends JFrame {
 
         setTitle("Doctor Dashboard");
         setSize(400, 450);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
         JPanel panel = new JPanel();
@@ -81,7 +81,10 @@ public class DoctorGUI extends JFrame {
         JButton logoutButton =
                 new JButton("Logout");
 
-        logoutButton.addActionListener(e -> dispose());
+        logoutButton.addActionListener(e -> {
+            dispose();
+            new hms.LoginGUI().setVisible(true);
+        });
 
         panel.add(welcomeLabel);
         panel.add(editProfileButton);

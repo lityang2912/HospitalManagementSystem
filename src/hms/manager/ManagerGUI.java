@@ -51,6 +51,11 @@ public class ManagerGUI extends JFrame {
         JButton logoutButton = new JButton("Logout");
         logoutButton.setBounds(150, 280, 200, 40);
 
+        logoutButton.addActionListener(e -> {
+            dispose();
+            new hms.LoginGUI().setVisible(true);
+        });
+
         panel.add(titleLabel);
         panel.add(profileButton);
         panel.add(departmentButton);
