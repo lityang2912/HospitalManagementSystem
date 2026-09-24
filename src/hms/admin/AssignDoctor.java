@@ -199,8 +199,7 @@ public class AssignDoctor extends javax.swing.JFrame {
     }//GEN-LAST:event_SaveBtnActionPerformed
 
     private void BackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackBtnActionPerformed
-        new AdminMenuGUI().setVisible(true);
-        this.dispose();
+        this.dispose();   // Theme.navigate brings the previous screen back
     }//GEN-LAST:event_BackBtnActionPerformed
 
     /**

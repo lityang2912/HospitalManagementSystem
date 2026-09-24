@@ -158,16 +158,14 @@ public class CreateUserGUI extends javax.swing.JFrame {
         javax.swing.JOptionPane.showMessageDialog(this, "User registered successfully!");
         
         // Open ManageUserGUI and close current creation window
-        new ManageUserGUI().setVisible(true);
-        this.dispose(); 
+        this.dispose();   // returns to the user list
     } catch (IllegalArgumentException ex) {
         javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "Input Error", javax.swing.JOptionPane.ERROR_MESSAGE);
     }
     }//GEN-LAST:event_CreateBtnActionPerformed
 
     private void BackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackBtnActionPerformed
-        new AdminMenuGUI().setVisible(true);
-        this.dispose();
+        this.dispose();   // Theme.navigate brings the previous screen back
     }//GEN-LAST:event_BackBtnActionPerformed
 
     /**

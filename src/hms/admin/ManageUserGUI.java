@@ -77,18 +77,15 @@ public class ManageUserGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void CreateUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateUserBtnActionPerformed
-        new CreateUserGUI().setVisible(true);
-        this.dispose();
+        hms.Theme.navigate(this, new CreateUserGUI());
     }//GEN-LAST:event_CreateUserBtnActionPerformed
 
     private void EditUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditUserBtnActionPerformed
-        new ManageUser().setVisible(true);
-        this.dispose();
+        hms.Theme.navigate(this, new ManageUser());
     }//GEN-LAST:event_EditUserBtnActionPerformed
 
     private void BackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackBtnActionPerformed
-        new AdminMenuGUI().setVisible(true);
-        this.dispose();
+        this.dispose();   // Theme.navigate brings the previous screen back
     }//GEN-LAST:event_BackBtnActionPerformed
 
     /**
