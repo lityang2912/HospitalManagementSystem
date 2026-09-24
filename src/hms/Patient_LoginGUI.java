@@ -6,7 +6,6 @@ import hms.manager.ManagerGUI;
 import hms.patient.gui.FormUtil;
 
 import hms.patient.gui.PatientDashboard;
-import hms.admin.PatientRegisterGUI;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
@@ -35,7 +34,6 @@ public class Patient_LoginGUI extends javax.swing.JFrame {
         getRootPane().setDefaultButton(loginButton);   // Enter = Login
 
         loginButton.addActionListener(e -> login());
-        registerButton.addActionListener(e -> new PatientRegisterGUI(loginService, this).setVisible(true));
     }
 
     private void login() {
@@ -101,7 +99,6 @@ public class Patient_LoginGUI extends javax.swing.JFrame {
         passwordLabel = new javax.swing.JLabel();
         passwordField = new javax.swing.JPasswordField();
         loginButton = new javax.swing.JButton();
-        registerButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("APU Medical Centre - Login");
@@ -114,8 +111,6 @@ public class Patient_LoginGUI extends javax.swing.JFrame {
         passwordLabel.setText("Password:");
 
         loginButton.setText("Login");
-
-        registerButton.setText("Register as new patient");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -133,10 +128,7 @@ public class Patient_LoginGUI extends javax.swing.JFrame {
                         .addComponent(passwordLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(12, 12, 12)
                         .addComponent(passwordField, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(loginButton, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
-                        .addGap(12, 12, 12)
-                        .addComponent(registerButton, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)))
+                    .addComponent(loginButton, javax.swing.GroupLayout.DEFAULT_SIZE, 412, Short.MAX_VALUE))
                 .addGap(30, 30, 30))
         );
         layout.setVerticalGroup(
@@ -153,9 +145,7 @@ public class Patient_LoginGUI extends javax.swing.JFrame {
                     .addComponent(passwordLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(12, 12, 12)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(loginButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(registerButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(loginButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(30, 30, 30))
         );
 
@@ -166,7 +156,6 @@ public class Patient_LoginGUI extends javax.swing.JFrame {
     private javax.swing.JButton loginButton;
     private javax.swing.JPasswordField passwordField;
     private javax.swing.JLabel passwordLabel;
-    private javax.swing.JButton registerButton;
     private javax.swing.JLabel titleLabel;
     private javax.swing.JTextField usernameField;
     private javax.swing.JLabel usernameLabel;
