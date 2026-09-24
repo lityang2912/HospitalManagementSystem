@@ -15,6 +15,7 @@ package hms;
 public class Main {
 
     public static void main(String[] args) {
+        Theme.install();          // one look and feel for every module
         javax.swing.SwingUtilities.invokeLater(() -> new LoginGUI().setVisible(true));
     }
 }

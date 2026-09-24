@@ -21,6 +21,7 @@ public class AdminMenuGUI extends javax.swing.JFrame {
      */
     public AdminMenuGUI() {
         initComponents();
+        hms.Theme.apply(this);
     }
 
     /**

@@ -64,5 +64,6 @@ public class ManagerGUI extends JFrame {
         panel.add(logoutButton);
 
         add(panel);
+        hms.Theme.apply(this);
     }
 }

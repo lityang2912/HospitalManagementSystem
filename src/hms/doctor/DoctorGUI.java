@@ -95,6 +95,7 @@ public class DoctorGUI extends JFrame {
         panel.add(logoutButton);
 
         add(panel);
+        hms.Theme.apply(this);
     }
 
     public static void main(String[] args) {

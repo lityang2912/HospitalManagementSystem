@@ -2,6 +2,7 @@ package hms.patient.gui;
 
 import hms.patient.AppointmentService;
 
+import hms.Theme;
 import hms.patient.*;
 
 import java.awt.Color;
@@ -47,15 +48,14 @@ public final class FormUtil {
 
     // ---------- Theme (change the palette here and every form follows) ----------
 
-    static final Color BACKGROUND = new Color(244, 247, 251);   // very light blue-grey
-    static final Color PRIMARY = new Color(38, 120, 160);       // teal-blue buttons
+    static final Color BACKGROUND = Theme.BACKGROUND;
+    static final Color PRIMARY = Theme.PRIMARY;
     static final Color PRIMARY_TEXT = Color.WHITE;
-    static final Color DANGER = new Color(178, 60, 60);         // Log out / Cancel
-    static final Color TITLE_TEXT = new Color(30, 60, 90);
+    static final Color DANGER = Theme.DANGER;
+    static final Color TITLE_TEXT = Theme.TITLE_TEXT;
 
     public static void styleTitle(JLabel label) {
-        label.setFont(label.getFont().deriveFont(Font.BOLD, 20f));
-        label.setForeground(TITLE_TEXT);
+        Theme.styleTitle(label);
     }
 
     /**
@@ -63,18 +63,8 @@ public final class FormUtil {
      * it with setContentPane(new FormUtil.GradientPanel()) BEFORE
      * initComponents(), so the designer's layout is built on top of it.
      */
-    public static class GradientPanel extends JPanel {
-        private static final Color TOP = new Color(20, 70, 110);
-        private static final Color BOTTOM = new Color(38, 120, 160);
-
-        @Override
-        protected void paintComponent(Graphics g) {
-            super.paintComponent(g);
-            Graphics2D g2 = (Graphics2D) g;
-            g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
-            g2.setPaint(new GradientPaint(0, 0, TOP, 0, getHeight(), BOTTOM));
-            g2.fillRect(0, 0, getWidth(), getHeight());
-        }
+    /** Kept for compatibility: the real one lives in hms.Theme. */
+    public static class GradientPanel extends Theme.GradientPanel {
     }
 
     /**
@@ -82,13 +72,7 @@ public final class FormUtil {
      * made white (and bold) so they stay readable on the dark background.
      */
     public static void applyTheme(JFrame frame) {
-        Container content = frame.getContentPane();
-        if (content instanceof GradientPanel) {
-            whitenLabels(content);
-        } else {
-            content.setBackground(BACKGROUND);
-        }
-        styleButtons(content);
+        Theme.apply(frame);
     }
 
     private static void whitenLabels(Container container) {
