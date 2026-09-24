@@ -1,6 +1,6 @@
 package hms.admin;
 
-import hms.Patient_LoginGUI;
+import hms.LoginGUI;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -117,7 +117,7 @@ public class AdminMenuGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_RatenInsuranceBtnActionPerformed
 
     private void LogoutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogoutBtnActionPerformed
-        new Patient_LoginGUI().setVisible(true); // Opens the login window
+        new LoginGUI().setVisible(true); // Opens the login window
         this.dispose(); // Closes AdminMenuGUI
     }//GEN-LAST:event_LogoutBtnActionPerformed
 

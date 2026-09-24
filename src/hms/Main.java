@@ -4,29 +4,17 @@
  */
 package hms;
 
-import hms.manager.ManagerGUI;
-
 /**
+ * Entry point of the Hospital Management System.
+ *
+ * Every role starts at the same login screen; LoginGUI checks the
+ * credentials and opens the dashboard that matches the user's role.
  *
  * @author litya
  */
 public class Main {
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // TODO code application logic here
-         Manager currentManager = new Manager(
-                "M001",
-                "manager01",
-                "1234",
-                "Medical Manager"
-        );
-
-        ManagerGUI managerGUI = new ManagerGUI(currentManager);
-        managerGUI.setVisible(true);
+        javax.swing.SwingUtilities.invokeLater(() -> new LoginGUI().setVisible(true));
     }
-    
-
 }

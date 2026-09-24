@@ -17,12 +17,12 @@ import javax.swing.JOptionPane;
  *
  * @author Yousef
  */
-public class Patient_LoginGUI extends javax.swing.JFrame {
+public class LoginGUI extends javax.swing.JFrame {
 
 
     private final LoginService loginService = new LoginService();
 
-    public Patient_LoginGUI() {
+    public LoginGUI() {
         // Swap in a panel that paints a gradient BEFORE the designer's layout
         // is applied, so initComponents() lays the form out on top of it.
         setContentPane(new hms.patient.gui.FormUtil.GradientPanel());
@@ -80,7 +80,7 @@ public class Patient_LoginGUI extends javax.swing.JFrame {
     }
 
     public static void main(String[] args) {
-        javax.swing.SwingUtilities.invokeLater(() -> new Patient_LoginGUI().setVisible(true));
+        javax.swing.SwingUtilities.invokeLater(() -> new LoginGUI().setVisible(true));
     }
 
 

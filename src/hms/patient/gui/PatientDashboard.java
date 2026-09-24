@@ -11,7 +11,7 @@ import hms.patient.FeedbackService;
 
 import hms.patient.*;
 
-import hms.Patient_LoginGUI;
+import hms.LoginGUI;
 import hms.LoginService;
 import hms.Patient;
 
@@ -64,7 +64,7 @@ public class PatientDashboard extends javax.swing.JFrame {
         feedbackButton.addActionListener(e -> open(new FeedbackForm(currentPatient, appointmentService, feedbackService)));
         logoutButton.addActionListener(e -> {
             dispose();
-            new Patient_LoginGUI().setVisible(true);
+            new LoginGUI().setVisible(true);
         });
     }
 
