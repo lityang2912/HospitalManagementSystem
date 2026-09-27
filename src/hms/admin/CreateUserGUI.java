@@ -22,7 +22,7 @@ public class CreateUserGUI extends javax.swing.JFrame {
         setSize(hms.Theme.WINDOW_WIDTH, hms.Theme.WINDOW_HEIGHT);
         setResizable(false);
         setLocationRelativeTo(null);
-        setTitle("Assign Doctor To Manager");
+        setTitle("Create User");
         hms.Theme.apply(this);
     }
 

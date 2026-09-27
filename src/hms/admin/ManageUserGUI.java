@@ -20,7 +20,7 @@ public class ManageUserGUI extends javax.swing.JFrame {
         setSize(hms.Theme.WINDOW_WIDTH, hms.Theme.WINDOW_HEIGHT);
         setResizable(false);
         setLocationRelativeTo(null);
-        setTitle("Assign Doctor To Manager");
+        setTitle("Manage User");
         hms.Theme.apply(this);
     }
 
