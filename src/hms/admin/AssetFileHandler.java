@@ -3,9 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package hms.admin;
-
 import hms.FileHandler;
-
 /**
  *
  * @author litya

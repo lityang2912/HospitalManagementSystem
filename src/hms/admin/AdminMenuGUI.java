@@ -22,7 +22,7 @@ public class AdminMenuGUI extends javax.swing.JFrame {
 
         // Standard menu layout shared by every role's dashboard
         hms.Theme.menu(this, "Welcome, Administrator", ManageUserBtn, AssignDoctorBtn,
-                ManageAssetBtn, RatenInsuranceBtn, LogoutBtn);
+                LabRequestBtn, ManageAssetBtn, RatenInsuranceBtn, LogoutBtn);
     }
 
     /**
@@ -36,9 +36,10 @@ public class AdminMenuGUI extends javax.swing.JFrame {
 
         ManageUserBtn = new javax.swing.JButton();
         AssignDoctorBtn = new javax.swing.JButton();
-        ManageAssetBtn = new javax.swing.JButton();
+        LabRequestBtn = new javax.swing.JButton();
         RatenInsuranceBtn = new javax.swing.JButton();
         LogoutBtn = new javax.swing.JButton();
+        ManageAssetBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -48,8 +49,8 @@ public class AdminMenuGUI extends javax.swing.JFrame {
         AssignDoctorBtn.setText("Assign Doctor");
         AssignDoctorBtn.addActionListener(this::AssignDoctorBtnActionPerformed);
 
-        ManageAssetBtn.setText("Manage Asset");
-        ManageAssetBtn.addActionListener(this::ManageAssetBtnActionPerformed);
+        LabRequestBtn.setText("Lab Request");
+        LabRequestBtn.addActionListener(this::LabRequestBtnActionPerformed);
 
         RatenInsuranceBtn.setText("Rates & Insurance");
         RatenInsuranceBtn.addActionListener(this::RatenInsuranceBtnActionPerformed);
@@ -57,23 +58,31 @@ public class AdminMenuGUI extends javax.swing.JFrame {
         LogoutBtn.setText("Logout");
         LogoutBtn.addActionListener(this::LogoutBtnActionPerformed);
 
+        ManageAssetBtn.setText("Manage Asset");
+        ManageAssetBtn.addActionListener(this::ManageAssetBtnActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(ManageAssetBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(AssignDoctorBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(ManageUserBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(147, 147, 147))
             .addGroup(layout.createSequentialGroup()
-                .addGap(133, 133, 133)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(LogoutBtn)
+                        .addContainerGap())
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(ManageAssetBtn)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(LabRequestBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(AssignDoctorBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(ManageUserBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGap(147, 147, 147))))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(135, 135, 135)
                 .addComponent(RatenInsuranceBtn)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 58, Short.MAX_VALUE)
-                .addComponent(LogoutBtn)
-                .addContainerGap())
+                .addGap(0, 134, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -83,16 +92,14 @@ public class AdminMenuGUI extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(AssignDoctorBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(ManageAssetBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(RatenInsuranceBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(31, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(LogoutBtn)
-                        .addGap(15, 15, 15))))
+                .addComponent(LabRequestBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(ManageAssetBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(RatenInsuranceBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
+                .addComponent(LogoutBtn)
+                .addGap(15, 15, 15))
         );
 
         pack();
@@ -108,10 +115,10 @@ public class AdminMenuGUI extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_ManageUserBtnActionPerformed
 
-    private void ManageAssetBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageAssetBtnActionPerformed
-        hms.Theme.navigate(this, new AssetManagement());
+    private void LabRequestBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabRequestBtnActionPerformed
+        hms.Theme.navigate(this, new LabRequestManagement());
         this.dispose();
-    }//GEN-LAST:event_ManageAssetBtnActionPerformed
+    }//GEN-LAST:event_LabRequestBtnActionPerformed
 
     private void RatenInsuranceBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RatenInsuranceBtnActionPerformed
         hms.Theme.navigate(this, new SystemConfigGUI());
@@ -122,6 +129,11 @@ public class AdminMenuGUI extends javax.swing.JFrame {
         new LoginGUI().setVisible(true); // Opens the login window
         this.dispose(); // Closes AdminMenuGUI
     }//GEN-LAST:event_LogoutBtnActionPerformed
+
+    private void ManageAssetBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageAssetBtnActionPerformed
+        hms.Theme.navigate(this, new AssetManagement());
+        this.dispose();
+    }//GEN-LAST:event_ManageAssetBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -150,6 +162,7 @@ public class AdminMenuGUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AssignDoctorBtn;
+    private javax.swing.JButton LabRequestBtn;
     private javax.swing.JButton LogoutBtn;
     private javax.swing.JButton ManageAssetBtn;
     private javax.swing.JButton ManageUserBtn;
