@@ -14,21 +14,16 @@ public class SystemConfigController {
 
     private final SystemConfigFileHandler fileHandler = new SystemConfigFileHandler();
 
-    /**
-     * Loads the current configuration from file. Returns default settings if no file exists.
-     */
+
     public SystemConfig loadConfig() {
         List<SystemConfig> list = fileHandler.loadAll();
         if (!list.isEmpty() && list.get(0) != null) {
             return list.get(0);
         }
-        // Default values matching your UI layout
+
         return new SystemConfig(50.00, 30.00, 6.00, "AIA, Prudential, Great Eastern, Allianz");
     }
 
-    /**
-     * Validates and updates the configuration settings in data/system_config.txt.
-     */
     public boolean saveConfig(String baseRateStr, String surchargeStr, String taxStr, String insuranceStr) throws IllegalArgumentException {
         if (baseRateStr == null || baseRateStr.trim().isEmpty() ||
             surchargeStr == null || surchargeStr.trim().isEmpty() ||

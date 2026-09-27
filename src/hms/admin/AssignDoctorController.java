@@ -16,9 +16,7 @@ public class AssignDoctorController {
     private final AssignmentFileHandler fileHandler = new AssignmentFileHandler();
     private final UserController userController = new UserController();
 
-    /**
-     * Filters registered accounts by role from users.txt.
-     */
+
     public List<User> getUsersByRole(String roleName) {
         List<User> allUsers = userController.loadAllUsers();
         List<User> filtered = new java.util.ArrayList<>();
@@ -30,16 +28,12 @@ public class AssignDoctorController {
         return filtered;
     }
 
-    /**
-     * Loads all current assignments using FileHandler.loadAll().
-     */
+
     public List<DoctorAssignment> loadAssignments() {
         return fileHandler.loadAll();
     }
 
-    /**
-     * Saves or updates a doctor-manager assignment record using FileHandler.saveAll().
-     */
+
     public boolean saveAssignment(Object doctorItem, Object managerItem) throws IllegalArgumentException {
         if (doctorItem == null || managerItem == null) {
             throw new IllegalArgumentException("Please select both a Doctor and a Manager.");
@@ -55,11 +49,9 @@ public class AssignDoctorController {
 
         List<DoctorAssignment> list = loadAssignments();
 
-        // Remove previous assignment if the doctor was assigned to someone else
         list.removeIf(a -> a.getDoctorId().equalsIgnoreCase(docId));
         list.add(new DoctorAssignment(docId, docName, mgrId, mgrName));
 
-        // Persist through inherited FileHandler logic
         fileHandler.saveAll(list);
         return true;
     }
