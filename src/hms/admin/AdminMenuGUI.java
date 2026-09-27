@@ -16,9 +16,6 @@ public class AdminMenuGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminMenuGUI.class.getName());
 
-    /**
-     * Creates new form AdminMenu
-     */
     public AdminMenuGUI() {
         initComponents();
         setTitle("Administrator Dashboard");

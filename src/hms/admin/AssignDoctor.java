@@ -14,9 +14,8 @@ import java.util.List;
  */
 public class AssignDoctor extends javax.swing.JFrame {
     
-    private final AssignDoctorController assignController = new AssignDoctorController();    /**
-     * Creates new form AssignDoctor
-     */
+    private final AssignDoctorController assignController = new AssignDoctorController(); 
+    
     public AssignDoctor() {
         
         initComponents();
@@ -96,6 +95,7 @@ public class AssignDoctor extends javax.swing.JFrame {
         DoctorDd.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         ManagerDd.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        ManagerDd.addActionListener(this::ManagerDdActionPerformed);
 
         SaveBtn.setText("Save");
         SaveBtn.addActionListener(this::SaveBtnActionPerformed);
@@ -209,6 +209,10 @@ public class AssignDoctor extends javax.swing.JFrame {
     private void BackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackBtnActionPerformed
         this.dispose();   // Theme.navigate brings the previous screen back
     }//GEN-LAST:event_BackBtnActionPerformed
+
+    private void ManagerDdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManagerDdActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ManagerDdActionPerformed
 
     /**
      * @param args the command line arguments
