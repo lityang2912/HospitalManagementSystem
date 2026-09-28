@@ -96,6 +96,13 @@ public class PatientDashboard extends javax.swing.JFrame {
         setTitle("Patient Dashboard - " + currentPatient.getName());
         welcomeLabel.setText("Welcome, " + currentPatient.getName()
                 + "   (" + upcoming + " upcoming appointment" + (upcoming == 1 ? "" : "s") + ")");
+
+        // The layout was built while the label still read "Welcome", so the
+        // header kept that narrow width and clipped the longer text. Ask the
+        // layout manager to measure it again now the real text is in place.
+        welcomeLabel.revalidate();
+        getContentPane().revalidate();
+        getContentPane().repaint();
     }
 
     /**
