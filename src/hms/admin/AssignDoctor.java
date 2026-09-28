@@ -14,11 +14,18 @@ import java.util.List;
  */
 public class AssignDoctor extends javax.swing.JFrame {
     
-    private final AssignDoctorController assignController = new AssignDoctorController();    /**
-     * Creates new form AssignDoctor
-     */
+    private final AssignDoctorController assignController = new AssignDoctorController(); 
+    
     public AssignDoctor() {
+        
         initComponents();
+        
+        setSize(hms.Theme.WINDOW_WIDTH, hms.Theme.WINDOW_HEIGHT);
+        setResizable(false);
+        setLocationRelativeTo(null);
+        setTitle("Assign Doctor To Manager");
+        hms.Theme.apply(this);
+        
         setupPageLogic();
     }
     
@@ -88,6 +95,7 @@ public class AssignDoctor extends javax.swing.JFrame {
         DoctorDd.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         ManagerDd.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        ManagerDd.addActionListener(this::ManagerDdActionPerformed);
 
         SaveBtn.setText("Save");
         SaveBtn.addActionListener(this::SaveBtnActionPerformed);
@@ -132,7 +140,7 @@ public class AssignDoctor extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 79, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(DoctorDd, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(ManagerDd, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -141,10 +149,6 @@ public class AssignDoctor extends javax.swing.JFrame {
                 .addGap(14, 14, 14)
                 .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 413, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(15, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -157,6 +161,10 @@ public class AssignDoctor extends javax.swing.JFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(BackBtn)
                         .addContainerGap())))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -201,6 +209,10 @@ public class AssignDoctor extends javax.swing.JFrame {
     private void BackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackBtnActionPerformed
         this.dispose();   // Theme.navigate brings the previous screen back
     }//GEN-LAST:event_BackBtnActionPerformed
+
+    private void ManagerDdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManagerDdActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ManagerDdActionPerformed
 
     /**
      * @param args the command line arguments

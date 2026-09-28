@@ -22,6 +22,11 @@ public class AssetManagement extends javax.swing.JFrame {
      */
     public AssetManagement() {
         initComponents();
+        setSize(hms.Theme.WINDOW_WIDTH, hms.Theme.WINDOW_HEIGHT);
+        setResizable(false);
+        setLocationRelativeTo(null);
+        setTitle("Create User");
+        hms.Theme.apply(this);
         setupView();
     }
     
@@ -91,9 +96,9 @@ public class AssetManagement extends javax.swing.JFrame {
 
         jLabel3.setText("Request ID: ");
 
-        jLabel4.setText("Appointment ID:");
+        jLabel4.setText("Username:");
 
-        jLabel5.setText("Test Type: ");
+        jLabel5.setText("Asset Type: ");
 
         jLabel2.setText("Date: ");
 
@@ -111,7 +116,7 @@ public class AssetManagement extends javax.swing.JFrame {
                 {null, null, null, null, null}
             },
             new String [] {
-                "RequestID", "AppointmentID", "TestType", "Title Date", "Status"
+                "RequestID", "Username", "AssetType", "Date", "Status"
             }
         ) {
             Class[] types = new Class [] {
@@ -169,17 +174,19 @@ public class AssetManagement extends javax.swing.JFrame {
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                                 .addComponent(SaveBtn)
                                 .addGap(44, 44, 44)))))
-                .addGap(0, 102, Short.MAX_VALUE))
+                .addGap(0, 374, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(115, 115, 115))
-                    .addComponent(BackBtn, javax.swing.GroupLayout.Alignment.TRAILING)))
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(BackBtn)
+                        .addContainerGap())))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -208,10 +215,11 @@ public class AssetManagement extends javax.swing.JFrame {
                     .addComponent(StatusDd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(SaveBtn)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 153, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(BackBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(BackBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         pack();
@@ -230,7 +238,8 @@ public class AssetManagement extends javax.swing.JFrame {
     }//GEN-LAST:event_StatusDdActionPerformed
 
     private void BackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackBtnActionPerformed
-        this.dispose();   // Theme.navigate brings the previous screen back
+        new AdminMenuGUI().setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_BackBtnActionPerformed
 
     private void SaveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SaveBtnActionPerformed
