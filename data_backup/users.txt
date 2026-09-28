@@ -1,0 +1,18 @@
+A001,admin,admin123,System Administrator,ADMIN
+D001,doctor1,ong666,Dr Ong,DOCTOR
+M001,manager1,johnweak,Dr Weak,MANAGER
+P001,patient1,sarah5528,Sarah,PATIENT
+P002,Yousef,A123456,Yousef Basem,PATIENT
+P003,Na,0000,Nasr,PATIENT
+P004,Am,A13345,Ammar,PATIENT
+P005,A,1111111a,Ali Mo,PATIENT
+U001,jay,Password,JayChou,MANAGER
+A002,lityang,Lityang,Lityang,Admin
+A003,ys,A123456,YS,Admin
+U002,basem,A123456,Basem,MANAGER
+D002,hamid,A123456,Hamid,DOCTOR
+A004,yyyy,a,YYYY,Admin
+A005,adm,A123456,Adm,Admin
+U003,md,A123456,MD,MANAGER
+D003,d,A123456,D,DOCTOR
+P006,patient,A123456,Patient,Patient

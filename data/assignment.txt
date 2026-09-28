@@ -1,1 +1,1 @@
-doctor1,Dr Ong,manager1,Dr Weak
+doctor1,Dr Ong Wei Ming,manager1,Dr Tan Mei Ling

@@ -1,0 +1,3 @@
+DEP001,Cardiology,Heart related department
+DEP002,Pediatrics,Children related department
+
