@@ -38,6 +38,8 @@ public class DatePickerDialog extends JDialog {
     private LocalDate selected;
 
     private final JLabel monthLabel = new JLabel("", SwingConstants.CENTER);
+    private static final java.awt.Dimension DAY_SIZE = new java.awt.Dimension(40, 32);
+
     private final JPanel daysPanel = new JPanel(new GridLayout(0, 7, 4, 4));
 
     public static LocalDate pick(Component parent, LocalDate initial, LocalDate minDate) {
@@ -88,20 +90,27 @@ public class DatePickerDialog extends JDialog {
         for (String h : DAY_HEADERS) {
             JLabel l = new JLabel(h, SwingConstants.CENTER);
             l.setFont(l.getFont().deriveFont(Font.BOLD));
+            l.setPreferredSize(DAY_SIZE);
             daysPanel.add(l);
         }
 
         // Blank cells before the 1st (Sunday-first grid)
         int leading = month.atDay(1).getDayOfWeek().getValue() % 7;   // Sunday -> 0
         for (int i = 0; i < leading; i++) {
-            daysPanel.add(new JLabel(""));
+            JLabel blank = new JLabel("");
+            blank.setPreferredSize(DAY_SIZE);
+            daysPanel.add(blank);
         }
 
         LocalDate today = LocalDate.now();
         for (int day = 1; day <= month.lengthOfMonth(); day++) {
             LocalDate date = month.atDay(day);
             JButton b = new JButton(String.valueOf(day));
-            b.setMargin(new java.awt.Insets(6, 4, 6, 4));
+            // Fixed square cells: without this the layout can squeeze a
+            // button until Swing replaces the day number with an ellipsis.
+            b.setPreferredSize(DAY_SIZE);
+            b.setMinimumSize(DAY_SIZE);
+            b.setMargin(new java.awt.Insets(2, 2, 2, 2));
             b.setFocusPainted(false);
             if (date.isBefore(minDate)) {
                 b.setEnabled(false);                       // past: greyed out
@@ -120,7 +129,9 @@ public class DatePickerDialog extends JDialog {
 
         // Pad to a full 6 rows so the dialog does not resize between months
         while (daysPanel.getComponentCount() < 7 * 7) {
-            daysPanel.add(new JLabel(""));
+            JLabel pad = new JLabel("");
+            pad.setPreferredSize(DAY_SIZE);
+            daysPanel.add(pad);
         }
         daysPanel.revalidate();
         daysPanel.repaint();
