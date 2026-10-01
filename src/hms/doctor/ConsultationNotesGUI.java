@@ -73,15 +73,43 @@ public class ConsultationNotesGUI extends JFrame {
 
         saveButton.addActionListener(e -> {
             // Saving will be added later
-        });
+            
+    String patientId = patientIdField.getText().trim();
+    String date = dateField.getText().trim();
+    String notes = notesArea.getText().trim();
 
-        cancelButton.addActionListener(e -> dispose());
-
-        panel.add(saveButton);
-        panel.add(cancelButton);
-
-        add(panel);
-        setMinimumSize(getPreferredSize());
+    if (patientId.isEmpty() || date.isEmpty() || notes.isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+                "Please fill in all fields.");
+        return;
     }
+
+    String noteId = NoteFileHandler.generateNextNoteId();
+
+    ConsultationNote note = new ConsultationNote(
+            noteId,
+            patientId,
+            currentDoctor.getId(),
+            date,
+            notes
+    );
+
+    if (NoteFileHandler.saveNote(note)) {
+        JOptionPane.showMessageDialog(this,
+                "Consultation note saved successfully.");
+        dispose();
+    } else {
+        JOptionPane.showMessageDialog(this,
+                "Failed to save consultation note.");
+    }
+});
+ 
+panel.add(saveButton);
+panel.add(cancelButton);
+
+cancelButton.addActionListener(event -> dispose());
+
+add(panel);
+}
 }
 
